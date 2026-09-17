@@ -1469,3 +1469,40 @@ footer a:hover {
 .toast.error {
     background-color: #f44336; /* Qizil rang (Error) */
 }
+
+
+
+
+@media (max-width: 768px) {
+
+    .container,
+    .about-container,
+    .hero {
+        width: 90%;
+    }
+
+    .skills-grid {
+        width: 100%;
+        margin: 0;
+    }
+
+    .hero-container {
+        flex-direction: column;
+    }
+
+    .hero-left {
+        width: 100%;
+    }
+
+    .hero-paragraph {
+        max-width: 100%;
+    }
+
+    .container-info {
+        width: 100%;
+    }
+
+    .footer-info {
+        width: 100%;
+    }
+}
