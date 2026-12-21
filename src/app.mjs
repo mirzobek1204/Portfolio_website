@@ -304,13 +304,51 @@ one('.shortcut').setAttribute(
 );
 const clock = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Tashkent',
+  hourCycle: 'h23',
   hour: '2-digit',
   minute: '2-digit',
 });
+const time = one('.time time');
+let reference;
 function tick() {
-  if (!document.hidden)
-    one('.time time').textContent = clock.format(new Date());
+  if (document.hidden) return;
+  const now = reference
+    ? reference.utc + (performance.now() - reference.at)
+    : Date.now();
+  const label = clock.format(now);
+  if (time.textContent !== label) time.textContent = label;
 }
-tick();
-setInterval(tick, 15000);
-document.addEventListener('visibilitychange', tick);
+
+// Anchor UTC to a fresh Pages response so a misconfigured device clock
+// cannot shift the display. Intl alone applies the Urgench time zone.
+async function syncClock() {
+  tick();
+  if (document.hidden || !navigator.onLine) return;
+  const start = performance.now();
+  try {
+    const response = await fetch('media/mark.svg?clock=' + Date.now(), {
+      method: 'HEAD',
+      cache: 'no-store',
+    });
+    const end = performance.now();
+    const utc = Date.parse(response.headers.get('Date'));
+    if (
+      !response.ok ||
+      !Number.isFinite(utc) ||
+      end - start > 10000 ||
+      Number(response.headers.get('Age')) > 0 ||
+      start < reference?.at
+    )
+      return;
+    // HTTP dates have one-second precision. Estimate the middle of that second.
+    reference = { utc: utc + 500, at: (start + end) / 2 };
+    tick();
+  } catch {
+    // Offline, continue from the last successful sync or the device clock.
+  }
+}
+syncClock();
+setInterval(tick, 1000);
+setInterval(syncClock, 15 * 60 * 1000);
+document.addEventListener('visibilitychange', syncClock);
+window.addEventListener('online', syncClock);

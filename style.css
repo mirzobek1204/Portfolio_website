@@ -1310,51 +1310,16 @@ footer .brand span {
   .split,
   .activity,
   .grid {
-    grid-template-columns: 1fr;
-    gap: 29px;
-  }
-  .hero {
-    padding-block: 34px 42px;
-  }
-  h1 {
-    font-size: clamp(42px, 13.7vw, 82px);
-  }
-  .hi {
-    margin: 12px 0 6px;
-  }
-  .role {
-    font-size: clamp(16px, 5vw, 28px);
-    margin-top: 18px;
-  }
-  .intro {
-    font-size: clamp(15px, 4.1vw, 18px);
-    margin-top: 12px;
-    line-height: 1.55;
+    grid-template-columns: minmax(0, 1fr);
   }
   .bio .buttons {
     display: grid;
     grid-template-columns: 1fr 1.14fr;
     max-width: 435px;
-    margin-top: 22px;
-  }
-  .bio .button {
-    font-size: clamp(12px, 3.45vw, 15px);
-    padding: 0 3px;
-    min-height: 48px;
+    margin-top: 16px;
   }
   .bio .button svg {
     width: 17px;
-  }
-  .bio .socials {
-    margin-top: 11px;
-  }
-  :root {
-    --gutter: max(
-      16px,
-      5.35vw,
-      env(safe-area-inset-left),
-      env(safe-area-inset-right)
-    );
   }
   .utilities {
     gap: 4px;
@@ -1364,139 +1329,334 @@ footer .brand span {
     padding: 0 13px;
     gap: 6px;
   }
-  .filters {
-    gap: 7px;
-    margin: 20px 0;
-  }
-  .filters button {
-    padding: 0 12px;
-    font-size: 13px;
-  }
-  .grid {
-    gap: 20px;
-  }
   .buttons {
     gap: 10px;
-  }
-  .block {
-    padding-block: 46px;
-  }
-  .paper {
-    height: 280px;
-  }
-  footer {
-    gap: 14px;
   }
   .time {
     width: 100%;
     order: 2;
   }
-  #contact .buttons {
-    gap: 15px;
-  }
   .email {
     gap: 4px;
-  }
-  .email a {
-    font-size: 4.28vw;
-  }
-  .location {
-    margin-top: 14px;
   }
   .availability {
     font-size: 11px;
   }
-}
-@media (max-width: 640px) {
+
+  body {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  :root {
+    --gutter: max(
+      12px,
+      4vw,
+      env(safe-area-inset-left),
+      env(safe-area-inset-right)
+    );
+  }
+  .hero {
+    padding-block: 20px 28px;
+    gap: 18px;
+  }
+  .intro {
+    margin-top: 10px;
+  }
+  .bio .button {
+    padding: 0 3px;
+  }
   h1 {
     font-size: clamp(2.5rem, 12.8vw, 4.5rem);
   }
-  h2, #contact h2, .story h2 {
-    font-size: clamp(1.875rem, 8vw, 2.125rem);
+  .hi {
+    margin: 6px 0;
+    font-size: 1rem;
   }
   .role {
     font-size: clamp(1rem, 4.6vw, 1.375rem);
+    margin-top: 12px;
   }
-  .intro, .block p, .story p {
-    font-size: 0.9375rem;
-    line-height: 1.55;
-  }
-  .split {
-    gap: 20px;
-  }
+  .intro,
   .split .lead {
-    font-size: 1.0625rem;
+    font-size: 0.9375rem;
+    line-height: 1.48;
   }
+  .bio .buttons,
+  .buttons {
+    margin-top: 16px;
+  }
+  .button,
+  .bio .button {
+    min-height: 44px;
+    font-size: clamp(0.75rem, 3.35vw, 0.875rem);
+  }
+  .bio .socials {
+    margin-top: 6px;
+  }
+  .block,
+  #projects {
+    padding-block: 30px;
+  }
+  h2,
+  #contact h2,
+  .story h2 {
+    font-size: clamp(1.625rem, 7.4vw, 1.875rem);
+  }
+  .eyebrow,
+  .location,
+  .time {
+    font-size: 0.6875rem;
+  }
+  .eyebrow {
+    margin-bottom: 7px;
+  }
+  .filters {
+    margin: 14px 0;
+    gap: 5px;
+  }
+  .filters button {
+    padding: 0 9px;
+    min-height: 36px;
+    font-size: 0.75rem;
+    border-radius: 7px;
+  }
+  .grid {
+    gap: 14px;
+  }
+  article,
+  .panel,
+  .activity,
+  .academic,
+  .paper,
+  dialog {
+    border-radius: 13px;
+  }
+  .summary,
+  .academic,
+  .activity {
+    padding: clamp(12px, 3.2vw, 16px);
+  }
+  .summary {
+    gap: 6px;
+  }
+  .summary h3 {
+    font-size: clamp(1.25rem, 5.5vw, 1.375rem);
+  }
+  .summary p,
+  .story p,
   .split p {
-    margin-top: 14px;
+    font-size: 0.875rem;
+    line-height: 1.43;
+  }
+  .meta {
+    gap: 2px 6px;
+    letter-spacing: 0.025em;
+    line-height: 1.25;
+  }
+  .meta span:before {
+    margin-right: 6px;
+  }
+  .tags {
+    gap: 4px;
+  }
+  .tags li {
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    padding: 2px 5px;
+    border-radius: 5px;
+  }
+  .actions,
+  .summary .actions {
+    padding-top: 2px;
+    gap: 3px clamp(9px, 3vw, 15px);
+    font-size: 0.8125rem;
+  }
+  .actions .read,
+  .actions .try,
+  .actions a {
+    min-height: 38px;
+    gap: 4px;
+  }
+  .actions .read,
+  .actions .try {
+    padding: 0 10px;
+    border-radius: 8px;
+  }
+  .actions svg {
+    width: 15px;
+    height: 15px;
+  }
+  .dialog-top {
+    padding: 4px 14px;
+  }
+  .story {
+    padding: 14px;
+  }
+  .story h3 {
+    margin-top: 16px;
+  }
+  .story p,
+  .story .tags,
+  .story .actions,
+  figure {
+    margin-top: 7px;
+  }
+  .split,
+  .activity {
+    gap: 15px;
+  }
+  .split p,
+  .location,
+  dl,
+  .academic h4,
+  .activity small {
+    margin-top: 10px;
   }
   dl div {
     font-size: 0.875rem;
-    padding-block: 10px;
+    padding-block: 8px;
   }
-  .grid {
-    gap: 16px;
+  .activity {
+    margin-top: 14px;
+    gap: 8px;
   }
-  .summary, .academic {
-    padding: 16px;
-  }
-  .summary {
-    gap: 11px;
-  }
-  .summary h3 {
-    font-size: 1.5rem;
-  }
-  .academic h3, .story h3 {
-    font-size: 1.1875rem;
-  }
-  .summary .actions {
-    padding-top: 6px;
-  }
-  .stage .app strong {
-    font-size: 1rem;
-  }
-  .skills {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9.5rem, 45%)), 1fr));
-    gap: 10px;
-    margin-top: 20px;
-  }
-  .panel {
-    min-width: 0;
-    padding: clamp(10px, 3vw, 16px);
-    gap: 12px;
-  }
+  .activity h3,
+  .academic h3,
+  .story h3,
   .panel h3 {
     font-size: 1rem;
     line-height: 1.2;
-    text-wrap: balance;
+    letter-spacing: -0.035em;
+  }
+  .activity h3 {
+    margin: 0;
+  }
+  .activity h3 svg {
+    height: 20px;
+    width: 20px;
+  }
+  .activity a {
+    min-height: 36px;
+    font-size: 0.8125rem;
+  }
+  .activity > div + div a {
+    padding: 6px 0;
+  }
+  .activity small {
+    font-size: 0.6875rem;
+    letter-spacing: 0.02em;
+  }
+  .skills {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, max(8.6rem, 45%)), 1fr)
+    );
+    gap: 9px;
+    margin-top: 15px;
+  }
+  .panel {
+    min-width: 0;
+    padding: clamp(10px, 3.1vw, 14px);
+    gap: 9px;
+  }
+  .panel h3 {
+    font-size: clamp(0.9375rem, 4vw, 1.0625rem);
   }
   .panel ul {
-    gap: 5px;
+    gap: 4px;
   }
   .panel li {
     font-size: 0.75rem;
-    padding: 4px 6px;
+    padding: 3px 5px;
     gap: 4px;
+    line-height: 1.35;
   }
-  .panel li svg {
+  .panel li svg,
+  .panel button svg {
     width: 14px;
     height: 14px;
   }
-  .panel button, .panel p {
-    font-size: 0.8125rem;
+  .panel button,
+  .panel p {
+    font-size: 0.75rem;
     line-height: 1.4;
     text-align: left;
     overflow-wrap: anywhere;
   }
   .panel button {
-    min-height: 44px;
+    min-height: 40px;
     gap: 4px;
   }
-  .panel button svg {
+  .academic h4 {
+    margin-bottom: 8px;
+    font-size: 0.9375rem;
+  }
+  .academic .actions {
+    margin-top: 8px;
+  }
+  .paper {
+    height: 180px;
+  }
+  .paper img {
+    max-width: 245px;
+  }
+  .paper .button {
+    bottom: 14px;
+  }
+  #contact h2 {
+    margin-bottom: 10px;
+  }
+  #contact .buttons {
+    margin-top: 22px;
+    gap: 8px;
+  }
+  .email {
+    margin-top: 10px;
+  }
+  .email a {
+    font-size: clamp(0.875rem, 4.35vw, 1.125rem);
+    overflow-wrap: anywhere;
+  }
+  .email .circle {
     flex: none;
-    width: 14px;
+  }
+  footer {
+    gap: 8px 14px;
+    font-size: 0.8125rem;
+    padding-top: 16px;
+  }
+  footer .socials {
+    gap: 0;
   }
 }
+@media (min-width: 680px) and (max-width: 800px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .skills {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .split,
+  .activity {
+    grid-template-columns: 1fr 1.55fr;
+  }
+  .hero {
+    grid-template-columns: 1fr 1fr;
+  }
+  h1 {
+    font-size: 6.9vw;
+  }
+  .role {
+    font-size: 2.35vw;
+  }
+  .bio .button {
+    font-size: 0.75rem;
+  }
+  .bio .button svg {
+    display: none;
+  }
+}
+
 @media (max-width: 580px) {
   .brand span {
     display: none;
@@ -1504,21 +1664,11 @@ footer .brand span {
   .brand svg {
     width: 36px;
   }
-  .activity {
-    padding: 17px;
-    gap: 15px;
-  }
   .activity > div + div a {
     grid-template-columns: 1fr auto;
   }
   .activity a span {
     display: none;
-  }
-  .actions {
-    column-gap: 14px;
-  }
-  .actions .read {
-    padding: 0 11px;
   }
   .email [role='status'] {
     font-size: 12px;

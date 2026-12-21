@@ -584,3 +584,167 @@
     font-size: 14px;
   }
 }
+/* Let each phone preview grow with its content and the user's text size. */
+@media (max-width: 800px) {
+  .stage {
+    min-height: 0;
+    padding: 6px 10px 10px;
+    gap: 4px;
+  }
+  .demo-label {
+    position: static;
+    justify-self: start;
+    font-size: 0.6875rem;
+    letter-spacing: 0.055em;
+    padding: 2px 6px;
+    line-height: 1.3;
+    border-radius: 5px;
+  }
+  .stage .app:not(.cinema .app) {
+    padding: 9px 11px;
+    border-radius: 10px;
+    gap: 5px;
+    font-size: 0.875rem;
+    line-height: 1.32;
+  }
+  .stage .appbar {
+    font-size: 0.9375rem;
+    gap: 5px;
+  }
+  .app .icon {
+    width: 16px;
+    height: 16px;
+  }
+  .app .appbar small,
+  .app small,
+  .app output {
+    font-size: 0.75rem;
+  }
+  .stage .app strong {
+    font-size: 0.9375rem;
+  }
+  .app button,
+  .app select {
+    min-height: 36px;
+    border-radius: 7px;
+    font-size: 0.75rem;
+  }
+  .app .options,
+  .app .step,
+  .tickets,
+  .rentals {
+    gap: 7px;
+  }
+  .app .options button {
+    padding-inline: 4px;
+  }
+  .app .step button {
+    width: 38px;
+  }
+  .stage.cinema {
+    min-height: 13.5rem;
+    display: block;
+    padding: 0;
+  }
+  .cinema .demo-label {
+    position: absolute;
+    left: 12px;
+    top: 9px;
+  }
+  .cinema-title {
+    top: 18%;
+    left: 5%;
+    gap: 3px;
+  }
+  .cinema-title strong {
+    font-size: 1.25rem;
+  }
+  .cinema-title small {
+    font-size: 0.625rem;
+  }
+  .controls {
+    padding: 4px 4% 6px;
+  }
+  .controls > div {
+    gap: 3px;
+  }
+  .controls > input {
+    display: block;
+    height: 26px;
+  }
+  .controls .volume {
+    height: 28px;
+  }
+  .controls .play,
+  .controls .cc {
+    width: 36px;
+  }
+  .caption {
+    bottom: 51%;
+    font-size: 0.75rem;
+  }
+  .tickets span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 3px;
+    padding: 6px 8px;
+    font-size: 0.75rem;
+  }
+  .tickets b {
+    font-size: 1.25rem;
+  }
+  .med .progress {
+    height: 4px;
+  }
+  .quiz,
+  .session {
+    gap: 4px;
+  }
+  .edu .appbar {
+    margin-bottom: -2px;
+  }
+  .edu .quiz small {
+    font-size: 0.6875rem;
+  }
+  .edu code {
+    padding: 2px 7px;
+    font-size: 0.8125rem;
+  }
+  .building {
+    height: 44px;
+  }
+  .rental span {
+    padding: 5px 7px;
+    font-size: 0.75rem;
+  }
+  .stage .rental strong,
+  .stage .bars strong {
+    font-size: 0.75rem;
+  }
+  .app .order {
+    gap: 4px;
+  }
+  .pie {
+    max-width: 132px;
+  }
+  .order output {
+    font-size: 0.875rem;
+  }
+  .bars {
+    gap: 6px;
+  }
+  .bars span {
+    font-size: 0.75rem;
+  }
+  .bars i {
+    height: 8px;
+  }
+  .money output {
+    font-size: 1.125rem;
+  }
+  .bot .app > span {
+    padding: 10px 9px;
+  }
+}
