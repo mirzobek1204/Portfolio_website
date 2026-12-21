@@ -1,0 +1,26 @@
+{
+  "name": "mirzobek-portfolio",
+  "private": true,
+  "version": "3.0.0",
+  "description": "Static engineering portfolio and offline project demonstrations",
+  "engines": {
+    "node": ">=24.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node scripts/qa.cjs",
+    "audit:site": "node scripts/lighthouse.mjs",
+    "resume:pdf": "node scripts/pdf.cjs",
+    "smoke": "node scripts/smoke.cjs",
+    "social": "node scripts/social.cjs",
+    "check": "node --test scripts/unit.test.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "lighthouse": "13.9.1",
+    "playwright": "1.57.0",
+    "puppeteer-core": "26.3.0",
+    "sharp": "0.35.6"
+  }
+}

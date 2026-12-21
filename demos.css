@@ -1,0 +1,586 @@
+/* Independent interfaces */
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 352px;
+  padding: 53px 20px 31px;
+  overflow: hidden;
+  background: linear-gradient(130deg, var(--wash), #171724);
+  color-scheme: light;
+}
+.demo-label {
+  position: absolute;
+  left: 20px;
+  top: 16px;
+  font-size: 11px;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #10121ebb;
+  padding: 4px 9px;
+  border-radius: 6px;
+  z-index: 1;
+}
+.app {
+  max-width: 390px;
+  width: 100%;
+  border-radius: 16px;
+  padding: 22px;
+  background: #fff;
+  color: #182036;
+  box-shadow: 0 20px 45px #05061330;
+  font-size: 14px;
+  font-weight: 530;
+  display: grid;
+  gap: 14px;
+  line-height: 1.4;
+}
+.app :focus-visible {
+  outline: 3px solid #2a6dfa;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+.app .icon {
+  width: 20px;
+  height: 20px;
+}
+.app button,
+.app select {
+  font-weight: 610;
+  font-size: 14px;
+  min-height: 42px;
+  background: var(--brand, #324de2);
+  border-radius: 9px;
+  padding: 0 14px;
+  color: white;
+  border: 0;
+}
+.app select {
+  font-size: 13px;
+  margin-left: auto;
+  padding: 0 6px;
+  min-width: 0;
+}
+.appbar {
+  gap: 8px;
+  font-weight: 740;
+  font-size: 17px;
+  letter-spacing: -0.035em;
+}
+.appbar small {
+  margin-left: auto;
+}
+.app small {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.app output {
+  font-size: 14px;
+  font-weight: 600;
+}
+.app strong {
+  font-size: 18px;
+}
+.app .options,
+.step {
+  gap: 10px;
+}
+.options button {
+  flex: 1;
+}
+.options [aria-pressed='true'] {
+  box-shadow:
+    0 0 0 3px white,
+    0 0 0 5px var(--brand);
+}
+.step button {
+  padding: 0;
+  width: 42px;
+}
+.step {
+  justify-content: space-between;
+}
+.cinema {
+  padding: 0;
+  background: #19100a;
+  min-height: 380px;
+  aspect-ratio: auto;
+  width: 100%;
+}
+.cinema .app {
+  overflow: clip;
+  border-radius: 0;
+  background: #18100e;
+  position: absolute;
+  inset: 0;
+  max-width: none;
+  padding: 0;
+  display: block;
+  color: white;
+}
+.cinema img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cinema-title {
+  position: absolute;
+  top: 39%;
+  left: 7%;
+  display: grid;
+  gap: 6px;
+}
+.cinema-title strong {
+  font-size: clamp(21px, 3.1vw, 48px);
+  letter-spacing: 0.09em;
+  font-weight: 620;
+  line-height: 1;
+}
+.cinema-title small {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+.controls {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 40px 5% 14px;
+  background: linear-gradient(transparent, #050404ed);
+}
+.controls > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.controls button,
+.controls select {
+  background: transparent;
+  padding: 0;
+  width: 42px;
+}
+.controls select {
+  margin: 0;
+  width: 77px;
+  color-scheme: dark;
+  background: #141414a6;
+}
+.controls > input {
+  appearance: none;
+  margin: 0;
+  width: 100%;
+  height: 30px;
+  cursor: pointer;
+  background: linear-gradient(
+      to right,
+      #f6a25c var(--pos),
+      #ffffff57 var(--pos)
+    )
+    center/100% 4px no-repeat;
+  accent-color: #f6a25c;
+}
+.controls .cc {
+  margin-left: auto;
+  border: 1px solid #888;
+  background: #101014bb;
+}
+.controls .cc[aria-pressed='true'] {
+  background: white;
+  color: black;
+}
+.play[aria-label^='Play'] .icon:last-child,
+.play[aria-label^='Pause'] .icon:first-child {
+  display: none;
+}
+.play .icon {
+  fill: currentColor;
+}
+.caption {
+  position: absolute;
+  bottom: 27%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000e;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.med {
+  --wash: #165b76;
+  --brand: #09675d;
+}
+.med .appbar {
+  color: var(--brand);
+}
+.tickets,
+.rentals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.tickets span {
+  background: #e5f7f5;
+  border-radius: 9px;
+  padding: 10px 15px;
+  color: #155956;
+  font-size: 13px;
+}
+.tickets span + span {
+  background: #e8efff;
+  color: #2143ac;
+}
+.tickets b {
+  display: block;
+  font-size: 30px;
+}
+.med button {
+  width: 100%;
+}
+.edu {
+  --wash: #57409b;
+  --brand: #6244bb;
+}
+.edu code {
+  padding: 11px;
+  background: #f0edfd;
+  border-radius: 7px;
+  font-size: 15px;
+}
+.home {
+  --wash: #526451;
+  --brand: #365842;
+}
+.rental {
+  background: #f4f5f2;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.rental span {
+  display: block;
+  padding: 9px;
+  font-size: 13px;
+}
+.rental strong {
+  font-size: 14px;
+  display: block;
+}
+.building {
+  height: 80px;
+  background: linear-gradient(145deg, #b0c9d6, #fce4ce);
+  position: relative;
+  overflow: hidden;
+}
+.building:before,
+.building:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 12%;
+  width: 53%;
+  height: 68%;
+  background:
+    repeating-linear-gradient(0deg, #e5c29f 0 7px, transparent 7px 16px),
+    repeating-linear-gradient(90deg, #d7ab81 0 7px, #4e6069 7px 15px);
+  transform: skewY(-12deg);
+}
+.building:after {
+  left: 65%;
+  width: 29%;
+  bottom: 4%;
+  filter: brightness(0.7);
+  transform: skewY(16deg);
+}
+.b1:before,
+.b1:after {
+  height: 88%;
+  filter: grayscale(0.65);
+}
+.b1:after {
+  filter: brightness(0.65) grayscale(0.5);
+}
+.pizza {
+  --wash: #913c2e;
+  --brand: #aa3820;
+}
+.pizza .app {
+  background: #fff6e6;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 8px;
+}
+.order {
+  display: grid;
+  gap: 12px;
+  min-width: 122px;
+  text-align: center;
+}
+.order select {
+  margin: auto;
+  width: 100%;
+}
+.order output {
+  font-size: 16px;
+  letter-spacing: -0.04em;
+}
+.pie {
+  width: 52%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #ffd071 0 52%,
+    #ef9e36 58%,
+    #bb3a10 61%,
+    #ffc264 64%,
+    #c96c26 69%,
+    #95320f
+  );
+  box-shadow: 2px 9px 10px #76331155;
+  position: relative;
+  container-type: inline-size;
+  transition: scale 0.2s;
+}
+.pie i {
+  position: absolute;
+  inset: 41%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 70% 25%,
+    #e46c37,
+    #bd3214 65%,
+    #842309
+  );
+  box-shadow: 1px 2px 2px #67230055;
+}
+.market {
+  --wash: #173f74;
+  --brand: #135951;
+}
+.market .app {
+  background: #0b2034;
+  color: #effbff;
+}
+.bars {
+  display: grid;
+  gap: 10px;
+}
+.bars > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bars span {
+  width: 54px;
+  font-size: 13px;
+}
+.bars i {
+  height: 11px;
+  border-radius: 3px;
+  background: #5ce2c2;
+}
+.bars strong {
+  font-size: 13px;
+}
+.money {
+  --wash: #4d4270;
+  --brand: #5c45ba;
+}
+.money output {
+  font-size: 25px;
+}
+.money progress {
+  accent-color: var(--brand);
+  width: 100%;
+}
+.budget {
+  justify-content: space-between;
+}
+.bot {
+  --wash: #245479;
+  --brand: #166e9b;
+}
+.bot .app > span {
+  background: #e3f3fe;
+  padding: 12px;
+  border-radius: 8px;
+}
+.stage {
+  container-type: inline-size;
+}
+.app {
+  gap: 12px;
+}
+.cinema-title {
+  top: 30%;
+  text-shadow: 0 1px 12px #000;
+}
+.controls .sound {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.controls .volume {
+  width: 68px;
+  accent-color: #ffad6c;
+}
+.controls .speed select {
+  width: 63px;
+}
+.controls .cc {
+  margin-left: auto;
+}
+.controls button,
+.controls select {
+  padding: 0 3px;
+  font-size: 13px;
+}
+.cinema img {
+  transition: transform 0.45s linear;
+}
+.med .progress {
+  height: 6px;
+  border-radius: 4px;
+  background: #dceceb;
+}
+.progress i {
+  background: var(--brand);
+  display: block;
+  height: 100%;
+  width: 0;
+  transition: width 0.3s;
+}
+.med .restart {
+  background: #e5f7f5;
+  color: #155956;
+}
+.quiz,
+.session {
+  display: grid;
+  gap: 12px;
+}
+.session p {
+  color: #39315c;
+}
+.app .options,
+.app .step {
+  display: flex;
+}
+.app .order {
+  gap: 9px;
+}
+.app .bars i {
+  transform-origin: left;
+  animation: grow 0.4s;
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 980px) {
+  .stage {
+    padding: 49px 14px 24px;
+    min-height: 310px;
+  }
+  .stage.cinema {
+    padding: 0;
+    min-height: 335px;
+  }
+  .app {
+    padding: 17px;
+  }
+}
+@container (max-width:455px) {
+  .controls {
+    padding: 10px 4% 8px;
+  }
+  .controls > div {
+    font-size: 12px;
+    gap: 5px;
+    display: grid;
+    grid-template-columns: 38px 1fr auto auto auto;
+  }
+  .controls .sound {
+    grid-area: 1/3/2/6;
+    justify-content: flex-end;
+  }
+  .controls .volume {
+    width: 75px;
+  }
+  .controls .speed {
+    grid-area: 2/1/3/3;
+  }
+  .controls .cc {
+    grid-area: 2/3;
+  }
+  .controls .quality {
+    grid-area: 2/4/3/6;
+  }
+  .caption {
+    bottom: 46%;
+    font-size: 12px;
+  }
+  .cinema-title {
+    top: 23%;
+  }
+  .cinema img {
+    object-position: 66% center;
+  }
+  .cinema-title strong {
+    font-size: 26px;
+  }
+  .appbar {
+    font-size: 16px;
+    gap: 5px;
+  }
+  .tickets span {
+    padding: 9px;
+  }
+  .bars > div {
+    gap: 4px;
+  }
+  .bars span {
+    width: 43px;
+  }
+}
+@container (max-width:330px) {
+  .app:not(.cinema .app) {
+    padding: 12px;
+  }
+  .app .appbar {
+    font-size: 14px;
+  }
+  .appbar .icon {
+    display: none;
+  }
+  .app .appbar select,
+  .app .appbar small {
+    font-size: 12px;
+  }
+  .app .options button {
+    padding: 0 5px;
+    font-size: 13px;
+  }
+  .rental span,
+  .rental strong {
+    font-size: 12px;
+  }
+  .app .step button {
+    width: 38px;
+  }
+  .app small {
+    font-size: 11px;
+  }
+  .app code {
+    font-size: 13px;
+  }
+  .bars i {
+    max-width: 54%;
+  }
+  .order {
+    min-width: 114px;
+  }
+  .order output {
+    font-size: 14px;
+  }
+}

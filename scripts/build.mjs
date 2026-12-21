@@ -1,0 +1,199 @@
+import { playground, model } from './playground.mjs';
+import { notes } from '../src/notes.mjs';
+import { readFileSync, writeFileSync, cpSync, mkdirSync } from 'node:fs';
+import { profile as p, projects, skills } from '../src/data.mjs';
+import { demos } from '../src/previews.mjs';
+
+const icons = JSON.parse(readFileSync('src/icons.json'));
+icons.github =
+  '<path d="M9 22v-3.3c-3.9 1.2-4-1.8-5.6-2.3M15 22v-4.1c0-1-.2-1.5-.7-2 3.5-.4 6.8-1.7 6.8-7a5 5 0 0 0-1.4-3.5c.3-.9.3-2.8-.1-3.9-1.7-.1-3.7 1.2-4.2 1.5a14 14 0 0 0-6.8 0c-.5-.3-2.5-1.6-4.2-1.5-.4 1.1-.4 3-.1 3.9A5 5 0 0 0 3 9c0 5.2 3.2 6.5 6.7 6.9-.6.6-.7 1.5-.7 2.7"/>';
+icons.linkedin =
+  '<rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7h.01M11 17v-7m0 3a3 3 0 0 1 6 0v4" stroke-width="2.3"/>';
+const icon = (name) =>
+  `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-${name}"/></svg>`;
+const sprite = Object.entries(icons)
+  .map(
+    ([name, path]) =>
+      `<symbol id="i-${name}" viewBox="0 0 24 24">${path}</symbol>`,
+  )
+  .join('');
+const preview = demos(icon);
+const ext = (url, title) =>
+  `<a href="${url}" target="_blank" rel="noopener noreferrer">${title}${icon('arrow-up-right')}</a>`;
+const mark = readFileSync('media/mark.svg', 'utf8').match(/<path[^>]+>/)[0];
+const brand = `<a class="brand" href="#home" aria-label="${p.name}, home"><svg viewBox="0 0 40 32" aria-hidden="true">${mark}</svg><span>Mirzobek<b>.</b></span></a>`;
+const socials = `<div class="socials">${[
+  ['github', 'GitHub', p.github],
+  ['linkedin', 'LinkedIn', p.linkedin],
+  ['send', 'Telegram', p.telegram],
+  ['mail', 'Email', 'mailto:' + p.email],
+]
+  .map(
+    ([i, label, url]) =>
+      `<a href="${url}" aria-label="${label}" title="${label}">${icon(i)}</a>`,
+  )
+  .join('')}</div>`;
+const heading = (n, tag, text) =>
+  `<div class="heading"><div class="eyebrow">${n} / ${tag}</div><h2>${text}<span>.</span></h2></div>`;
+function tech(t) {
+  return (
+    {
+      'C++': 'cplusplus',
+      'Next.js': 'nextdotjs',
+      'Tailwind CSS': 'tailwindcss',
+      CSS3: 'css',
+      'UI/UX design': 'pen-tool',
+      SQL: 'database',
+      Playwright: 'check',
+    }[t] || t.toLowerCase()
+  );
+}
+const download = `<a class="button" href="resume/Mirzobek-Qurbanbayev.pdf" download>${icon('download')}Download Resume</a>`;
+const nav = ['Home', 'About', 'Projects', 'Skills', 'Education', 'Resume'];
+const tags = (stack) =>
+  `<ul class="tags">${stack.map((s) => `<li>${s}</li>`).join('')}</ul>`;
+function card(project) {
+  const {
+    id,
+    name,
+    type,
+    status,
+    groups,
+    intro,
+    stack,
+    repo,
+    live,
+    role,
+    problem,
+    solution,
+    challenge,
+    scope,
+    shot,
+  } = project;
+  const links = `${repo ? ext(p.github + '/' + repo, icon('github') + 'Code') : ''}${live ? ext(live, 'Live demo') : ''}`;
+  return `<article data-groups="${groups.join('|')}" id="project-${id}" aria-labelledby="title-${id}">
+ <div class="stage ${id}"><span class="demo-label">${!preview[id] ? 'Project overview' : id === 'home' ? 'Concept demo' : 'Simulation'}</span>
+ <div class="app" tabindex="-1" role="group" aria-label="${name} interactive simulation">${preview[id] ?? `<strong>${name}</strong><p>${type}</p>`}</div></div>
+ <div class="summary"><div class="meta">${type} <span>${status}</span></div><h3 id="title-${id}">${name}</h3>
+ <p>${intro}</p>${tags(stack)}
+ <div class="actions"><button class="read" aria-haspopup="dialog" data-dialog="case-${id}">Case study ${icon('arrow-right')}</button>${links}</div></div>
+ <dialog id="case-${id}" aria-labelledby="case-title-${id}"><div class="dialog-top"><small>Project case study</small><form method="dialog"><button class="circle" aria-label="Close case study" autofocus>${icon('x')}</button></form></div>
+ <div class="story"><h2 id="case-title-${id}">${name}</h2><p>${status}${role ? ' · ' + role : ''}</p>${tags(stack)}
+ ${[
+   ['Objective', notes[id]?.[0] || intro],
+   ['Problem', problem],
+   ['Architecture and features', solution],
+   ['Technical challenge', challenge],
+   ['Takeaway', notes[id]?.[1] || challenge],
+   ['Scope and status', scope],
+ ]
+   .map(([h, t]) => `<h3>${h}</h3><p>${t}</p>`)
+   .join('')}
+ ${shot ? `<figure><img loading="lazy" src="media/${id}-screen.webp" width="1080" height="${id === 'pizza' ? 621 : id === 'edu' || id === 'market' ? 717 : 711}" alt="${name} interface"><figcaption>${shot} · Screenshot</figcaption></figure>` : ''}
+ <div class="actions"><button class="try">Try preview ${icon('arrow-right')}</button>${links}</div></div></dialog></article>`;
+}
+const title = p.name + ' — ' + p.headline;
+const description =
+  'Portfolio of ' +
+  p.name +
+  ', an AI student at Al-Khwarizmi University building Python applications, full-stack web products and interactive data tools.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: p.name,
+  url: p.site,
+  email: p.email,
+  jobTitle: p.headline,
+  sameAs: [p.github, p.linkedin, p.telegram],
+  affiliation: { '@type': 'CollegeOrUniversity', name: p.university },
+};
+const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="generator" content="Portfolio 3.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${title}</title><meta name="description" content="${description}">
+<link rel="canonical" href="${p.site}"><meta name="theme-color" content="#08090b">
+<meta property="og:type" content="website"><meta property="og:url" content="${p.site}">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
+<meta property="og:image" content="${p.site}media/social.jpg"><meta property="og:image:alt" content="${title}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/mark.svg"><link rel="preload" href="media/network.svg" as="image"><link rel="preload" href="media/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script>let theme=matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';try{theme=localStorage.getItem('theme')||theme}catch{}document.documentElement.dataset.theme=theme</script>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="demos.css"><script type="module" src="src/app.mjs"></script>
+<noscript><style>.filters,.search,#menu,.theme,.read,.panel button,.toolbar,.labfoot,#rotate,.email button{display:none}.app{pointer-events:none}.availability i:after,.availability i:before,.pulse{animation:none} @media(max-width:960px){header{position:static}.bar{flex-wrap:wrap;height:auto}nav{display:flex;position:static;flex-wrap:wrap;order:4;width:100%;gap:0;padding:0}nav a{padding:0 9px}nav a svg{display:none}}</style></noscript>
+<script type="application/ld+json">${JSON.stringify(schema)}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">${sprite}</svg>
+<header><div class="wrap bar">
+ ${brand}
+ <nav id="nav" aria-label="Primary">${nav.map((n, i) => `<a href="#${n.toLowerCase()}">${icon(['house', 'user', 'folder', 'braces', 'graduation-cap', 'file-text'][i])}${n}</a>`).join('')}<button class="search narrow">${icon('search')} Commands</button></nav>
+ <div class="utilities"><button class="search shortcut" aria-label="Search commands, Ctrl K" aria-keyshortcuts="Control+k Meta+k">${icon('search')}<kbd>Ctrl K</kbd></button><button class="theme" aria-label="Switch theme">${icon('sun')}${icon('moon')}</button><a href="#contact" class="button">Contact ${icon('arrow-up-right')}</a>
+ <button id="menu" class="narrow" aria-label="Navigation menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div>
+</div></header>
+<main id="main" tabindex="-1">
+<section id="home" aria-label="Introduction"><div class="wrap hero">
+ <div class="bio"><div class="availability"><i></i><span data-messages='${JSON.stringify(p.availability)}'>${p.availability[0]}</span><button id="rotate" aria-label="Pause status">${icon('pause')}${icon('play')}</button></div>
+ <div class="hi">Hi, I’m</div>
+ <h1>${p.name.split(' ').join(' <br>')}<span>.</span></h1>
+ <p class="role"><span>AI Engineer</span> &amp; Full-Stack Developer</p><p class="intro">${p.intro.replace('Al-Khwarizmi', 'Al&#8209;Khwarizmi')}</p>
+ <div class="buttons"><a class="button primary" href="#projects">Explore Projects ${icon('arrow-down')}</a>${download}</div>
+ ${socials}</div>
+ ${playground(icon)}
+</div></section>
+<section class="wrap block" id="projects">${heading('01', 'Portfolio', 'Selected projects')}
+<div class="filters" role="group" aria-label="Filter projects">${['All', ...new Set(projects.flatMap((x) => x.groups))].map((g, i) => `<button aria-pressed="${!i}">${g}</button>`).join('')}</div>
+<div id="result" role="status" class="sr"></div><div class="grid">${projects.map(card).join('\n')}</div>
+<div class="activity"><div><h3>${icon('github')} On GitHub</h3>${ext(p.github + '?tab=repositories', 'Public repositories')}</div>
+<div>${[
+  ['edu', 'JavaScript', 'Dec 2026'],
+  ['pizza', 'HTML', 'Oct 2026'],
+  ['money', 'JavaScript', 'May 2026'],
+  ['bot', 'Python', 'Apr 2026'],
+]
+  .map(
+    ([id, lang, date]) =>
+      `<a href="${p.github}/${projects.find((x) => x.id === id).repo}">${projects.find((x) => x.id === id).repo}<span>${lang}</span><time>${date}</time>${icon('arrow-up-right')}</a>`,
+  )
+  .join(
+    '',
+  )}<small>Latest commit dates at review · December 2026</small></div></div>
+</section>
+<section class="wrap block split" id="about"><div>${heading('02', 'Profile', 'About me')}<div class="location">${icon('map-pin')} ${p.city}</div></div>
+<div><p class="lead">I’m a second-year Artificial Intelligence student at ${p.university} with two years of hands-on programming experience.</p>
+<p>My projects often start with a question. How can I find a study partner between classes? How do I know when it’s my turn at a clinic? Those questions led me to peer matching in EduSphere and digital queues in MedUZ.</p>
+<p>I like taking a feature from a UI/UX sketch through the Python API to the tests that catch the edge cases.</p>
+<dl><div><dt>Building</dt><dd>Full-stack apps and interactive interfaces</dd></div><div><dt>Learning</dt><dd>Django and SQL</dd></div><div><dt>Looking for</dt><dd>Internships and junior roles in AI, machine learning or software engineering</dd></div></dl></div></section>
+<section class="wrap block" id="skills">${heading('03', 'Toolkit', 'Skills & tools')}
+<div class="skills">${skills.map(([h, items, id]) => `<div class="panel"><h3>${h}</h3><ul>${items.map((t) => `<li>${icon(tech(t))}${t}</li>`).join('')}</ul>${id ? `<button data-case="${id}">Explore ${projects.find((x) => x.id === id).name} ${icon('arrow-right')}</button>` : '<p>Server-side development and relational queries</p>'}</div>`).join('')}</div></section>
+<section class="wrap block split" id="education">${heading('04', 'Academic background', 'Education')}<div class="academic"><div class="eyebrow">${icon('graduation-cap')} Artificial Intelligence · Year 2</div><h3>${p.university}</h3><p>Urgench, Uzbekistan</p><p>AKHU teaches its technology and engineering programs in English. Alongside my AI coursework, the university offers opportunities to explore startup development and attend GDG Urgench events.</p>
+<h4>Coursework</h4>${tags(['Algorithms and Data Structures', 'Data Science', 'Digital Logic Design', 'Physics II', 'Programming'])}<p>I’ve completed both the IELTS and SAT examinations.</p>
+<div class="actions">${ext('https://akhu.uz/', 'University website')}${ext('https://akhu.uz/about', 'About AKHU')}</div></div></section>
+<section class="wrap block split" id="resume"><div>${heading('05', 'Download', 'Resume')}<p>My technical skills, education and selected projects on one A4 page.</p><div class="buttons">${download}<a href="resume/Mirzobek-Qurbanbayev.docx" download>DOCX ${icon('download')}</a></div></div><a class="paper" href="resume/"><img src="media/resume.webp" width="595" height="842" alt="Preview of Mirzobek’s one-page resume" loading="lazy"><span class="button">Open print version ${icon('arrow-up-right')}</span></a></section>
+<section id="contact"><div class="wrap block"><div class="eyebrow">06 / Contact</div><h2>Let’s build something<br>together<span>.</span></h2>
+<p>I’m open to internships, junior developer roles and collaborations.</p>
+<div class="email"><a href="mailto:${p.email}">${p.email}</a><button class="circle" aria-label="Copy email address">${icon('copy')}${icon('check')}</button><span role="status"></span></div>
+<div class="buttons">${socials}${download}</div></div></section>
+</main>
+<footer class="wrap">${brand}<span>© ${new Date().getFullYear()} ${p.name}</span><span class="time">Urgench <time></time></span><a href="#projects">Projects</a>${socials}<a href="#home">Back to top ${icon('arrow-up')}</a></footer>
+<dialog id="palette" aria-label="Command palette"><div class="query">${icon('search')}<input type="search" role="combobox" aria-controls="commands" aria-expanded="true" aria-autocomplete="list" aria-label="Search commands" placeholder="Search commands or projects…" autofocus><form method="dialog"><button aria-label="Close commands">${icon('x')}</button></form></div><div id="commands" role="listbox" aria-label="Commands"></div><p role="status"></p></dialog>
+</body></html>`;
+
+writeFileSync('media/network.svg', model(mark).replace(/[ \t]+$/gm, '') + '\n');
+writeFileSync('index.html', html.replace(/[ \t]+$/gm, '') + '\n');
+mkdirSync('dist/src', { recursive: true });
+for (const file of [
+  'index.html',
+  'style.css',
+  'src/app.mjs',
+  'src/network.mjs',
+  'src/lab.mjs',
+  'src/demos.mjs',
+  'demos.css',
+  'src/previews.mjs',
+  'resume',
+  'media',
+])
+  cpSync(file, 'dist/' + file, { recursive: true });
+console.log('Built ' + projects.length + ' projects in dist/');

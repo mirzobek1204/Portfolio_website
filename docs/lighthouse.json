@@ -1,0 +1,66 @@
+[
+  {
+    "mode": "mobile",
+    "version": "13.9.1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "fetchTime": "2026-12-21T22:54:21.268Z",
+    "scores": {
+      "Performance": 97,
+      "Accessibility": 100,
+      "Best Practices": 100,
+      "SEO": 100
+    },
+    "metrics": {
+      "first-contentful-paint": "1.5 s",
+      "largest-contentful-paint": "1.8 s",
+      "total-blocking-time": "170 ms",
+      "cumulative-layout-shift": "0",
+      "speed-index": "2.0 s",
+      "total-byte-weight": "Total size was 309 KiB"
+    },
+    "warnings": [],
+    "checks": [
+      "total-blocking-time",
+      "max-potential-fid",
+      "mainthread-work-breakdown",
+      "unminified-css",
+      "cache-insight",
+      "document-latency-insight",
+      "forced-reflow-insight",
+      "lcp-discovery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "mode": "desktop",
+    "version": "13.9.1",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "fetchTime": "2026-12-21T22:54:31.290Z",
+    "scores": {
+      "Performance": 100,
+      "Accessibility": 100,
+      "Best Practices": 100,
+      "SEO": 100
+    },
+    "metrics": {
+      "first-contentful-paint": "0.4 s",
+      "largest-contentful-paint": "0.5 s",
+      "total-blocking-time": "10 ms",
+      "cumulative-layout-shift": "0",
+      "speed-index": "0.7 s",
+      "total-byte-weight": "Total size was 309 KiB"
+    },
+    "warnings": [],
+    "checks": [
+      "unminified-css",
+      "unused-css-rules",
+      "cache-insight",
+      "document-latency-insight",
+      "image-delivery-insight",
+      "lcp-discovery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  }
+]
