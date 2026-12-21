@@ -1407,19 +1407,102 @@ footer .brand span {
     font-size: 11px;
   }
 }
-@media (max-width: 580px) {
-  .skills {
-    grid-template-columns: 1fr;
+@media (max-width: 640px) {
+  h1 {
+    font-size: clamp(2.5rem, 12.8vw, 4.5rem);
   }
+  h2, #contact h2, .story h2 {
+    font-size: clamp(1.875rem, 8vw, 2.125rem);
+  }
+  .role {
+    font-size: clamp(1rem, 4.6vw, 1.375rem);
+  }
+  .intro, .block p, .story p {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  .split {
+    gap: 20px;
+  }
+  .split .lead {
+    font-size: 1.0625rem;
+  }
+  .split p {
+    margin-top: 14px;
+  }
+  dl div {
+    font-size: 0.875rem;
+    padding-block: 10px;
+  }
+  .grid {
+    gap: 16px;
+  }
+  .summary, .academic {
+    padding: 16px;
+  }
+  .summary {
+    gap: 11px;
+  }
+  .summary h3 {
+    font-size: 1.5rem;
+  }
+  .academic h3, .story h3 {
+    font-size: 1.1875rem;
+  }
+  .summary .actions {
+    padding-top: 6px;
+  }
+  .stage .app strong {
+    font-size: 1rem;
+  }
+  .skills {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9.5rem, 45%)), 1fr));
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .panel {
+    min-width: 0;
+    padding: clamp(10px, 3vw, 16px);
+    gap: 12px;
+  }
+  .panel h3 {
+    font-size: 1rem;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .panel ul {
+    gap: 5px;
+  }
+  .panel li {
+    font-size: 0.75rem;
+    padding: 4px 6px;
+    gap: 4px;
+  }
+  .panel li svg {
+    width: 14px;
+    height: 14px;
+  }
+  .panel button, .panel p {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .panel button {
+    min-height: 44px;
+    gap: 4px;
+  }
+  .panel button svg {
+    flex: none;
+    width: 14px;
+  }
+}
+@media (max-width: 580px) {
   .brand span {
     display: none;
   }
   .brand svg {
     width: 36px;
-  }
-  .panel {
-    padding: 22px;
-    gap: 15px;
   }
   .activity {
     padding: 17px;
@@ -1431,17 +1514,11 @@ footer .brand span {
   .activity a span {
     display: none;
   }
-  .summary {
-    padding: 21px;
-  }
   .actions {
     column-gap: 14px;
   }
   .actions .read {
     padding: 0 11px;
-  }
-  #contact h2 {
-    font-size: 10.3vw;
   }
   .email [role='status'] {
     font-size: 12px;
@@ -1519,9 +1596,6 @@ footer .brand span {
   }
   .bio .button svg {
     display: none;
-  }
-  .summary {
-    padding: 17px;
   }
   .actions {
     gap: 9px;
