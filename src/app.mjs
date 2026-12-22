@@ -1,5 +1,5 @@
-import './lab.mjs?v=3.1.0';
-import './demos.mjs';
+import './lab.mjs?v=3.1.1';
+import { setupDemos } from './demos.mjs?v=3.1.1';
 const one = (s, root = document) => root.querySelector(s);
 const all = (s, root = document) => [...root.querySelectorAll(s)];
 const menu = one('#menu'),
@@ -49,13 +49,14 @@ function track() {
   const target = sections.find((s) => '#' + s.id === location.hash);
   const end =
     innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+  const headerHeight = header.offsetHeight;
   const active = end
-    ? target && target.getBoundingClientRect().top >= header.offsetHeight - 2
+    ? target && target.getBoundingClientRect().top >= headerHeight - 2
       ? target.id
       : 'contact'
     : sections
         .filter(
-          (s) => s.getBoundingClientRect().top <= header.offsetHeight + 42,
+          (s) => s.getBoundingClientRect().top <= headerHeight + 42,
         )
         .at(-1)?.id || 'home';
   if (current !== active) {
@@ -182,6 +183,7 @@ for (const d of all('dialog')) {
   tabs.forEach(
     (button, index) =>
       (button.onclick = () => {
+        if (index === 2) setupDemos();
         tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', i === index));
         all('.chapter', d).forEach(
           (chapter, i) => (chapter.hidden = i !== index),
@@ -313,6 +315,11 @@ const time = one('.time time');
 let reference;
 function tick() {
   if (document.hidden) return;
+  // A suspended device may stop its monotonic clock while asleep.
+  if (reference && Math.abs(Date.now() - reference.wall - (performance.now() - reference.at)) > 3000) {
+    reference = undefined;
+    queueMicrotask(syncClock);
+  }
   const now = reference
     ? reference.utc + (performance.now() - reference.at)
     : Date.now();
@@ -322,16 +329,22 @@ function tick() {
 
 // Anchor UTC to a fresh Pages response so a misconfigured device clock
 // cannot shift the display. Intl alone applies the Urgench time zone.
+let syncing = false;
 async function syncClock() {
   tick();
-  if (document.hidden || !navigator.onLine) return;
+  if (document.hidden || !navigator.onLine || syncing) return;
+  syncing = true;
+  const abort = new AbortController();
+  const timeout = setTimeout(() => abort.abort(), 4500);
   const start = performance.now();
   try {
     const response = await fetch('media/mark.svg?clock=' + Date.now(), {
-      method: 'HEAD',
+      method: 'GET',
+      signal: abort.signal,
       cache: 'no-store',
     });
     const end = performance.now();
+    await response.arrayBuffer();
     const utc = Date.parse(response.headers.get('Date'));
     if (
       !response.ok ||
@@ -342,10 +355,13 @@ async function syncClock() {
     )
       return;
     // HTTP dates have one-second precision. Estimate the middle of that second.
-    reference = { utc: utc + 500, at: (start + end) / 2 };
+    reference = { utc: utc + 500 + (end - start) / 2, at: end, wall: Date.now() };
     tick();
   } catch {
     // Offline, continue from the last successful sync or the device clock.
+  } finally {
+    clearTimeout(timeout);
+    syncing = false;
   }
 }
 syncClock();
@@ -353,3 +369,4 @@ setInterval(tick, 1000);
 setInterval(syncClock, 15 * 60 * 1000);
 document.addEventListener('visibilitychange', syncClock);
 window.addEventListener('online', syncClock);
+window.addEventListener('pageshow', (e) => { if (e.persisted) syncClock(); });

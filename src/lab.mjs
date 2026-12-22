@@ -1,4 +1,4 @@
-import './wave.mjs?v=3.1.0';
+import './wave.mjs?v=3.1.1';
 import { forward } from './network.mjs?v=3.1.0';
 import { sorts, search } from './algorithms.mjs';
 
@@ -456,11 +456,15 @@ function neural() {
   };
   render();
 }
-social();
-pathfinder();
-neural();
-const pause = sorting();
+const initialize = [social, pathfinder, sorting, neural];
+const panels = all('.experiment');
+let pauseSort;
 switcher($('.lab > .switches'), (i) => {
-  pause();
-  all('.experiment').forEach((panel, j) => (panel.hidden = i !== j));
+  pauseSort?.();
+  panels.forEach((panel, j) => (panel.hidden = i !== j));
+  if (initialize[i]) {
+    const pause = initialize[i]();
+    if (initialize[i] === sorting) pauseSort = pause;
+    initialize[i] = null;
+  }
 });

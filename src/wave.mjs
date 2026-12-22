@@ -9,6 +9,10 @@ let paused = reduce.matches,
   index = 0;
 function update() {
   clearInterval(timer);
+  if (frame && (!visible || document.hidden || reduce.matches || document.querySelector("dialog[open]"))) {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
   const inactive =
     document.hidden || !visible || !!document.querySelector('dialog[open]');
   rotate.setAttribute('aria-label', paused ? 'Resume status' : 'Pause status');
@@ -52,13 +56,21 @@ const light = () => document.documentElement.dataset.theme === 'light';
 let phase = 0,
   target = 0,
   frame;
+let previousSize;
 function draw() {
   const w = wave.clientWidth,
     h = wave.clientHeight,
     ratio = Math.min(devicePixelRatio, 2);
-  wave.width = w * ratio;
-  wave.height = h * ratio;
-  ctx.scale(ratio, ratio);
+  if (!w || !h) return;
+  const size = [w, h, ratio].join(':');
+  if (previousSize !== size) {
+    previousSize = size;
+    wave.width = w * ratio;
+    wave.height = h * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  } else {
+    ctx.clearRect(0, 0, w, h);
+  }
   const day = light();
   const gradient = ctx.createLinearGradient(0, 0, w, 0);
   for (const [x, color] of [
@@ -76,13 +88,14 @@ function draw() {
       (t - 0.5) * 0.45 +
       0.195 * Math.sin(7 * x + 3 * t + phase) * Math.sin(3.14 * x) +
       0.12 * Math.sin(11 * x - 4 * t + phase * 0.6));
+  const samples = Math.min(220, Math.max(72, Math.ceil(w / 5)));
   for (let i = 0; i <= 65; i++) {
     const t = i / 65;
     ctx.globalAlpha =
       (day ? 0.45 : 0.64) * (0.33 + 0.67 * Math.pow(Math.cos(6 * t), 2));
     ctx.lineWidth = i % 13 === 0 ? 1.4 : 0.8;
     ctx.beginPath();
-    for (let j = 0; j <= 220; j++) ctx.lineTo((w * j) / 220, y(j / 220, t));
+    for (let j = 0; j <= samples; j++) ctx.lineTo((w * j) / samples, y(j / samples, t));
     ctx.stroke();
   }
   // Sparse samples mark points along the wireframe.
@@ -101,26 +114,26 @@ function ease() {
   frame = Math.abs(target - phase) > 0.002 ? requestAnimationFrame(ease) : 0;
 }
 function move(value) {
-  target = reduce.matches ? 0 : value;
-  if (!frame) frame = requestAnimationFrame(ease);
+  if (!visible || document.hidden || reduce.matches || document.querySelector('dialog[open]')) return;
+  target = value;
+  if (!frame && Math.abs(target - phase) > 0.002) frame = requestAnimationFrame(ease);
 }
+// Scrolling a touch screen should never drive the decorative canvas.
 const hero = $('#home');
-hero.onpointerdown = hero.onpointermove = (e) => {
-  if (!reduce.matches)
-    move(
-      (e.clientX / innerWidth - 0.5) * 0.68 +
-        ((e.clientY - hero.getBoundingClientRect().top) / hero.clientHeight) *
-          0.38,
-    );
+hero.onpointermove = (e) => {
+  if (e.pointerType !== 'mouse' || reduce.matches || !visible) return;
+  const rect = hero.getBoundingClientRect();
+  move((e.clientX / innerWidth - 0.5) * 0.68 + ((e.clientY - rect.top) / rect.height) * 0.38);
 };
-hero.onpointerleave = hero.onpointercancel = () => move(0);
-hero.onpointerup = (e) => {
-  if (e.pointerType === 'touch') move(0);
+hero.onpointerleave = hero.onpointercancel = (e) => {
+  if (e.pointerType === 'mouse') move(0);
 };
-reduce.addEventListener('change', () => move(0));
+reduce.addEventListener('change', () => {
+  phase = target = 0;
+  draw();
+});
 new ResizeObserver(draw).observe(wave);
 new MutationObserver(draw).observe(document.documentElement, {
   attributes: true,
   attributeFilter: ['data-theme'],
 });
-draw();

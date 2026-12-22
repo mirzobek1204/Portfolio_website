@@ -96,7 +96,7 @@ function card(project) {
       gallery
         .map(
           (caption, i) =>
-            `<figure><figcaption>${caption}</figcaption><a href="media/${id}${i ? i + 1 : ''}-1440.webp" target="_blank" rel="noopener" aria-label="Enlarge ${caption}"><img loading="lazy" src="media/${id}${i ? i + 1 : ''}-1440.webp" alt="${name} · ${caption}"></a></figure>`,
+            `<figure><figcaption>${caption}</figcaption><a href="media/${id}${i ? i + 1 : ''}-1440.webp" target="_blank" rel="noopener" aria-label="Enlarge ${caption}"><img decoding="async" loading="lazy" srcset="media/${id}${i ? i + 1 : ''}-480.webp 480w, media/${id}${i ? i + 1 : ''}-720.webp 720w" sizes="(max-width: 520px) 90vw, 720px" src="media/${id}${i ? i + 1 : ''}-1440.webp" alt="${name} · ${caption}"></a></figure>`,
         )
         .join(''),
     ],
@@ -111,8 +111,8 @@ function card(project) {
   ];
   return `<article data-groups="${groups.join('|')}" id="project-${id}" aria-labelledby="title-${id}">
   <button class="cover" data-case="${id}" aria-haspopup="dialog" aria-label="Explore ${name}">
-    <img loading="lazy" src="media/${cover}-1440.webp" srcset="media/${cover}-720.webp 720w, media/${cover}-1440.webp ${id === 'cinema' || id === 'med' || id === 'pizza' ? 1360 : concept ? 1200 : 1280}w" sizes="(max-width:700px) 90vw, (max-width:1440px) 44vw, 580px" alt="${gallery[id === 'money' ? 1 : 0]}">
-    ${id === 'money' ? '<img loading="lazy" src="media/money3-1440.webp" srcset="media/money3-720.webp 720w, media/money3-1440.webp 1280w" sizes="(max-width:700px) 80vw, 40vw" alt="Budget and insights with sample expenses">' : ''}
+    <img decoding="async" loading="lazy" src="media/${cover}-1440.webp" srcset="media/${cover}-480.webp 480w, media/${cover}-720.webp 720w, media/${cover}-1440.webp ${id === 'cinema' || id === 'med' || id === 'pizza' ? 1360 : concept ? 1200 : 1280}w" sizes="(max-width:700px) 90vw, (max-width:1440px) 44vw, 580px" alt="${gallery[id === 'money' ? 1 : 0]}">
+    ${id === 'money' ? '<img decoding="async" loading="lazy" src="media/money3-1440.webp" srcset="media/money3-480.webp 480w, media/money3-720.webp 720w, media/money3-1440.webp 1280w" sizes="(max-width:700px) 80vw, 40vw" alt="Budget and insights with sample expenses">' : ''}
   </button>
   <div class="summary"><h3 id="title-${id}">${name}</h3><span>${id === 'bot' ? 'Simulation' : id === 'money' ? 'Sample data' : status}</span></div>
   <p class="tech">${id === 'home' ? 'Demo · ' : ''}${stack.slice(0, 3).join(' · ')}</p>
@@ -155,7 +155,9 @@ const html = `<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="media/mark.svg"><link rel="preload" href="media/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script>let theme=matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';try{theme=localStorage.getItem('theme')||theme}catch{}document.documentElement.dataset.theme=theme</script>
-<link rel="stylesheet" href="style.css?v=3.1.0"><link rel="stylesheet" href="demos.css?v=3.1.0"><script type="module" src="src/app.mjs?v=3.1.0"></script>
+<link rel="stylesheet" href="style.css?v=3.1.1"><link rel="stylesheet" href="demos.css?v=3.1.1"><link rel="modulepreload" href="src/wave.mjs?v=3.1.1">
+<link rel="modulepreload" href="src/lab.mjs?v=3.1.1">
+<script type="module" src="src/app.mjs?v=3.1.1"></script>
 <noscript><style>.filters,.search,#menu,.theme,.read,.cover,#playground,.tools,#rotate,.email button{display:none}.app{pointer-events:none}.availability i:after,.availability i:before,.pulse{animation:none} @media(max-width:960px){header{position:static}.bar{flex-wrap:wrap;height:auto}nav{display:flex;position:static;flex-wrap:wrap;order:4;width:100%;gap:0;padding:0}nav a{padding:0 9px}nav a svg{display:none}}</style></noscript>
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head><body>

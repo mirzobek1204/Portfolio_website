@@ -85,90 +85,96 @@ function player() {
   }).observe(app);
   render();
 }
-player();
-const med = one('.med .app');
-if (med) {
-  let ticket = 12;
-  const next = one('.next', med);
-  function update(n) {
-    ticket = n;
-    one('b', med).textContent = n;
-    one('output', med).textContent =
-      n === 15
-        ? 'Your turn · Room 3'
-        : `${15 - n} patient${n === 14 ? '' : 's'} ahead including current visit`;
-    next.disabled = n === 15;
-    one('.progress i', med).style.width = ((n - 12) * 100) / 3 + '%';
+
+let initialized = false;
+export function setupDemos() {
+  if (initialized) return;
+  initialized = true;
+  player();
+  const med = one('.med .app');
+  if (med) {
+    let ticket = 12;
+    const next = one('.next', med);
+    function update(n) {
+      ticket = n;
+      one('b', med).textContent = n;
+      one('output', med).textContent =
+        n === 15
+          ? 'Your turn · Room 3'
+          : `${15 - n} patient${n === 14 ? '' : 's'} ahead including current visit`;
+      next.disabled = n === 15;
+      one('.progress i', med).style.width = ((n - 12) * 100) / 3 + '%';
+    }
+    next.onclick = () => update(ticket + 1);
+    one('.restart', med).onclick = () => update(12);
   }
-  next.onclick = () => update(ticket + 1);
-  one('.restart', med).onclick = () => update(12);
-}
-const course = one('.edu select');
-course.onchange = () => {
-  const quiz = course.value === 'Python';
-  one('.quiz').hidden = !quiz;
-  one('.session').hidden = quiz;
-};
-one('.session button').onclick = (e) => {
-  const joined = e.target.getAttribute('aria-pressed') !== 'true';
-  e.target.setAttribute('aria-pressed', joined);
-  e.target.textContent = joined ? 'Saved · Remove event' : 'Save event';
-};
-for (const k of ['edu', 'bot']) {
-  const demo = one('.' + k + ' .app');
-  if (!demo) continue;
-  const buttons = all('.options button', demo);
-  buttons.forEach(
-    (btn, i) =>
-      (btn.onclick = () => {
-        for (const b of buttons) b.setAttribute('aria-pressed', b === btn);
-        one('output', demo).textContent =
-          i !== 1
-            ? 'Try again. Think about duplicates.'
-            : k === 'edu'
-              ? 'Correct! The set contains 2, 4 and 6.'
-              : 'Correct! A set removes duplicates.';
-      }),
-  );
-}
-for (const [key, target, render] of [
-  ['home', '.rentals', listings],
-  ['market', '.bars', bars],
-]) {
-  const select = one('.' + key + ' select');
-  if (select)
-    select.onchange = () =>
-      (one('.' + key + ' ' + target).innerHTML = render(select.value));
-}
-function stepper(key, initial, min, max, update) {
-  const demo = one('.' + key + ' .app');
-  if (!demo) return;
-  const buttons = all('.step button', demo);
-  let n = initial;
-  function refresh() {
-    buttons[0].disabled = n <= min;
-    buttons[1].disabled = n >= max;
-    update(n, demo);
+  const course = one('.edu select');
+  course.onchange = () => {
+    const quiz = course.value === 'Python';
+    one('.quiz').hidden = !quiz;
+    one('.session').hidden = quiz;
+  };
+  one('.session button').onclick = (e) => {
+    const joined = e.target.getAttribute('aria-pressed') !== 'true';
+    e.target.setAttribute('aria-pressed', joined);
+    e.target.textContent = joined ? 'Saved · Remove event' : 'Save event';
+  };
+  for (const k of ['edu', 'bot']) {
+    const demo = one('.' + k + ' .app');
+    if (!demo) continue;
+    const buttons = all('.options button', demo);
+    buttons.forEach(
+      (btn, i) =>
+        (btn.onclick = () => {
+          for (const b of buttons) b.setAttribute('aria-pressed', b === btn);
+          one('output', demo).textContent =
+            i !== 1
+              ? 'Try again. Think about duplicates.'
+              : k === 'edu'
+                ? 'Correct! The set contains 2, 4 and 6.'
+                : 'Correct! A set removes duplicates.';
+        }),
+    );
   }
-  buttons.forEach(
-    (btn, i) =>
-      (btn.onclick = () => {
-        n += i ? 1 : -1;
-        refresh();
-      }),
-  );
-  const select = one('select', demo);
-  if (select) select.onchange = refresh;
-  refresh();
+  for (const [key, target, render] of [
+    ['home', '.rentals', listings],
+    ['market', '.bars', bars],
+  ]) {
+    const select = one('.' + key + ' select');
+    if (select)
+      select.onchange = () =>
+        (one('.' + key + ' ' + target).innerHTML = render(select.value));
+  }
+  function stepper(key, initial, min, max, update) {
+    const demo = one('.' + key + ' .app');
+    if (!demo) return;
+    const buttons = all('.step button', demo);
+    let n = initial;
+    function refresh() {
+      buttons[0].disabled = n <= min;
+      buttons[1].disabled = n >= max;
+      update(n, demo);
+    }
+    buttons.forEach(
+      (btn, i) =>
+        (btn.onclick = () => {
+          n += i ? 1 : -1;
+          refresh();
+        }),
+    );
+    const select = one('select', demo);
+    if (select) select.onchange = refresh;
+    refresh();
+  }
+  stepper('pizza', 1, 1, 99, (n, app) => {
+    const size = parseInt(one('select', app).value);
+    one('.pie', app).style.scale = 0.63 + size / 124;
+    one('b', app).textContent = n;
+    one('output', app).textContent = cash(n * prices[size]);
+    one('.cart', app).textContent = `Cart · ${n} × ${size} cm`;
+  });
+  stepper('money', 4, 0, 10, (n, app) => {
+    one('output', app).textContent = cash(n * 100000);
+    one('progress', app).value = n * 100000;
+  });
 }
-stepper('pizza', 1, 1, 99, (n, app) => {
-  const size = parseInt(one('select', app).value);
-  one('.pie', app).style.scale = 0.63 + size / 124;
-  one('b', app).textContent = n;
-  one('output', app).textContent = cash(n * prices[size]);
-  one('.cart', app).textContent = `Cart · ${n} × ${size} cm`;
-});
-stepper('money', 4, 0, 10, (n, app) => {
-  one('output', app).textContent = cash(n * 100000);
-  one('progress', app).value = n * 100000;
-});

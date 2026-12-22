@@ -1873,3 +1873,11 @@ footer .brand span {
     border: 1px solid ButtonText;
   }
 }
+
+/* Keep the sticky header cheap to composite while swiping. */
+@media (hover: none) and (pointer: coarse) {
+  header {
+    background: var(--bg);
+    backdrop-filter: none;
+  }
+}
