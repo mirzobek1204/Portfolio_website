@@ -29,7 +29,7 @@ const base = process.env.URL_BASE || 'http://127.0.0.1:4173/';
       assert.equal(response.status(), 200);
       assert.equal(
         await page.locator('meta[name=generator]').getAttribute('content'),
-        'Portfolio 3.0',
+        'Portfolio 3.1',
       );
       await page.evaluate(() => document.fonts.ready);
       assert.equal(
@@ -40,24 +40,36 @@ const base = process.env.URL_BASE || 'http://127.0.0.1:4173/';
         await page.evaluate(
           () =>
             document.body.scrollWidth <= innerWidth &&
-            document.querySelector('.boards img').naturalWidth === 560,
+            document.querySelector('#wave').width > 300,
         ),
       );
+      await page.evaluate(async () => {
+        await Promise.all(
+          [...document.images].map((img) => {
+            img.loading = 'eager';
+            return img.decode();
+          }),
+        );
+        const clock = document.querySelector('.time time').textContent;
+        if (!/^\d{2}:\d{2}$/.test(clock)) throw Error('Clock missing');
+      });
       if (mobile) {
         const message = page.locator('.availability span');
+        const messages = JSON.parse(await message.getAttribute('data-messages'));
         const first = await message.textContent();
+        const next = messages[(messages.indexOf(first) + 1) % messages.length];
         const position = await page.locator('h1').boundingBox();
         await page.waitForFunction(
           (text) =>
             document.querySelector('.availability span').textContent !== text,
           first,
         );
-        assert.equal(await message.textContent(), 'Open to junior roles');
+        assert.equal(await message.textContent(), next);
         await page.click('#rotate');
         await page.waitForTimeout(4100);
-        assert.equal(await message.textContent(), 'Open to junior roles');
+        assert.equal(await message.textContent(), next);
         assert.deepEqual(await page.locator('h1').boundingBox(), position);
-        await page.locator('.visual').tap();
+        await page.locator('h1').tap();
         await page.click('#menu');
         await page.mouse.click(8, 500);
         assert.equal(
@@ -121,7 +133,9 @@ const base = process.env.URL_BASE || 'http://127.0.0.1:4173/';
       'src/app.mjs',
       'media/mark.svg',
       'media/social.jpg',
-      'media/network.svg',
+      'src/wave.mjs',
+      'src/lab.mjs',
+      'src/algorithms.mjs',
       'resume/',
       'resume/Mirzobek-Qurbanbayev.docx',
     ]) {

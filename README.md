@@ -1,19 +1,22 @@
-# Mirzobek Qurbanbayev · Portfolio 3.0
+# Mirzobek Qurbanbayev · Portfolio 3.1
 
 [Live portfolio](https://mirzobek1204.github.io/Portfolio_website/) · [Résumé](resume/Mirzobek-Qurbanbayev.pdf) · [Project evidence](docs/PROJECTS.md) · [Verification](docs/QA.md)
 
-I’m an Artificial Intelligence student at Al-Khwarizmi University in Urgench. This site brings together eight projects, from a Python study bot to a movie player. Try the controls directly in each card or open its case study to read about the implementation and its limits.
+I’m an Artificial Intelligence student at Al-Khwarizmi University in Urgench. This site brings together eight projects, from a Python study bot to a movie player. Open a project to browse screenshots, try the local demo or read the engineering notes.
 
-![Dark desktop homepage with an interactive three-layer circuit board](docs/desktop.png)
+![Dark desktop homepage with an interactive mathematical wave](docs/desktop.png)
 
 [Mobile](docs/mobile.png) · [Navigation](docs/menu.png) · [Light theme](docs/light.png) · [Interactive projects](docs/projects.jpg) · [Case study](docs/case.jpg)
 
 ## Explore
 
-- Change the input on the network diagram and select **Run** to see four hidden activations and two complementary outputs. The network uses fixed weights. The Python and TypeScript tabs show preset examples and local previews.
+- Run or copy one of four fixed JavaScript examples. Run uses only the profile links in the static page. The preview link works independently of pop-up permissions.
+- Draw walls or drag the endpoints to compare BFS, Dijkstra and A* on a uniform-cost grid. With the grid focused, use arrow keys, Space to toggle walls, S for start and F for finish. Search time excludes animation.
+- Step through five sorting algorithms or change playback speed. Merge sort counts writes to the working array. The other four count swaps.
+- Adjust two inputs, two weights and the hidden activation in a small untrained neural network. The diagram updates live. View code shows the actual functions used by each experiment.
 - Press **Ctrl K** or **⌘ K** to find a section, project or action. On a phone, open **Commands** in the navigation menu. The arrow keys, Enter and Escape work in the palette.
 - Try a simulated player, clinic queue, study dashboard, apartment search, pizza cart, salary chart, expense tracker and bot exercise. These examples run locally and never submit information.
-- Switch themes or use the system preference. The availability text and network motion have separate pause controls and start paused with reduced motion.
+- Switch themes or use the system preference. Pause the rotating availability text at any time. Reduced motion also disables the wave’s pointer response and search animation.
 - Read the [printable HTML résumé](resume/index.html) or download the [editable Word version](resume/Mirzobek-Qurbanbayev.docx).
 
 ## Local development
@@ -34,8 +37,8 @@ Open [127.0.0.1:4173](http://127.0.0.1:4173/). The server binds to loopback and 
 | --- | --- |
 | `src/data.mjs`, `src/notes.mjs` | Profile, rotating messages, skills, project records, objectives and lessons |
 | `scripts/build.mjs` | Static HTML, metadata, icon sprite, cards and native dialogs |
-| `scripts/playground.mjs` | Procedural SVG circuit geometry and preset code views |
-| `src/network.mjs`, `src/lab.mjs` | Local network calculation, interaction and animation lifecycle |
+| `scripts/playground.mjs` | Experiment selector, editor and interactive controls |
+| `src/network.mjs`, `src/lab.mjs`, `src/algorithms.mjs`, `src/wave.mjs` | Local experiments, algorithms, status rotation and procedural canvas surface |
 | `src/app.mjs` | Navigation, palette, sharing, filters, history and theme preferences |
 | `src/previews.mjs`, `src/demos.mjs` | Sample data, interface templates and demo interactions |
 | `style.css`, `demos.css` | Responsive layout, color tokens, typography and project-specific styles |
@@ -47,9 +50,9 @@ Open [127.0.0.1:4173](http://127.0.0.1:4173/). The server binds to loopback and 
 
 **Profile.** Edit `profile` in `src/data.mjs`, then check the About, education and contact text in `scripts/build.mjs`. Keep the headline, location, institution and summary consistent with the résumé. The public activity list is a dated snapshot. Update its dates after reviewing the repositories.
 
-**Projects.** Add a record with a unique lowercase ID, category groups, stack, development status and case study text. Add an objective and lesson in `src/notes.mjs`. The filters and palette follow the records. Only set `repo`, `role` or `live` with evidence. Add an entry to `demos()`, scope handlers to its stage and style it in `demos.css`. If adding a real screenshot, set `shot`, add the corresponding WebP and check dimensions in the template. Use trusted source content only.
+**Projects.** Add a record with a unique lowercase ID, category groups, stack, development status and case study text. Add an objective and lesson in `src/notes.mjs`. The filters and palette follow the records. Only set `repo`, `role` or `live` with evidence. Add an entry to `demos()`, scope handlers to its stage and style it in `demos.css`. Set the gallery captions, add corresponding WebP images, then check the cover crop and responsive widths. Use trusted source content only.
 
-**Logo.** Edit the path in `media/mark.svg` using the existing 40 × 32 viewBox. The build reuses the path in the navigation, footer and network. Run `npm run build`, `npm run social` and `npm run build` again to refresh the sharing card and deployment files.
+**Logo.** Edit the path in `media/mark.svg` using the existing 40 × 32 viewBox. The build reuses the path in the navigation and footer. With the preview server running, run `npm run build`, `npm run social` and `npm run build` again to refresh the sharing card and deployment files.
 
 **Résumé.** Edit `scripts/resume.py` and shared profile details. Use Python 3 with `python-docx` and PyMuPDF installed. The generator overwrites the Word and HTML files. Keep manual Word changes in the source before regenerating.
 
@@ -79,10 +82,10 @@ Set `URL_BASE` to the hosted URL with a trailing slash to run `npm run smoke` ag
 
 ## Deployment
 
-GitHub Pages serves this repository under `/Portfolio_website/`. Build before committing so the root `index.html`, generated SVG, relative styles, modules, media and résumé files are current. Push to `main` and verify the published site. To deploy a separate static artifact use the contents of a clean `dist/`. Keep the canonical URL and Open Graph paths in sync with the host.
+GitHub Pages serves this repository under `/Portfolio_website/`. Build before committing so the root `index.html`, relative styles, modules, media and résumé files are current. Push to `main` and verify the published site. To deploy a separate static artifact use the contents of a clean `dist/`. Keep the canonical URL and Open Graph paths in sync with the host.
 
 The legacy `assets/` directory remains in repository history and is excluded from the build. No browser API key, database, third-party font request or GitHub API request is required.
 
 ## Credits
 
-Inter and IBM Plex Mono are locally bundled under the SIL Open Font License. Interface paths come from Lucide. Technology marks come from Simple Icons under CC0 and remain trademarks of their respective owners. License files are in `media/`. The geometric M and circuit illustration are original. The fictional ORBITAL artwork illustrates a playback simulation. See the [source notes](docs/PROJECTS.md) for screenshot provenance.
+Inter and IBM Plex Mono are locally bundled under the SIL Open Font License. Interface paths come from Lucide. Technology marks come from Simple Icons under CC0 and remain trademarks of their respective owners. License files are in `media/`. The geometric M and procedural wave are original. The fictional ORBITAL artwork illustrates a playback simulation. See the [source notes](docs/PROJECTS.md) for screenshot provenance.

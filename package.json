@@ -1,7 +1,7 @@
 {
   "name": "mirzobek-portfolio",
   "private": true,
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Static engineering portfolio and offline project demonstrations",
   "engines": {
     "node": ">=24.0"

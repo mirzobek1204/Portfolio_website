@@ -42,3 +42,42 @@ test('No score attached to examination names', () => {
   }
   assert.equal(profile.availability.length, 8);
 });
+
+import { sorts, search } from '../src/algorithms.mjs';
+test('All sort traces finish in order, including duplicates and empty arrays', () => {
+  for (const sort of Object.values(sorts)) {
+    for (const input of [
+      [],
+      [1],
+      [4, 3, 2, 1],
+      [0, -1, 0, 2, 1],
+      [1, 2, 3],
+      Array.from({ length: 48 }, (_, i) => (i * 37) % 17),
+    ]) {
+      const a = input.slice();
+      for (const [op, ...indexes] of sort(a)) {
+        assert(['compare', 'write', 'swap'].includes(op));
+        assert(indexes.every((i) => i >= 0 && i < a.length));
+      }
+      assert.deepEqual(
+        a,
+        input.slice().sort((a, b) => a - b),
+      );
+    }
+  }
+});
+test('All searches detour around walls, reject wrapping and handle unreachable targets', () => {
+  for (const method of ['BFS', 'Dijkstra', 'A*']) {
+    assert.deepEqual(
+      search(method, 3, 3, new Set([1, 4]), 0, 2).path,
+      [0, 3, 6, 7, 8, 5, 2],
+    );
+    assert.deepEqual(search(method, 3, 3, new Set([1, 4, 7]), 0, 2).path, []);
+    assert.equal(search(method, 15, 9, new Set(), 0, 134).path.length, 23);
+  }
+});
+test('Adjustable neurons use actual hidden and output weights', () => {
+  const result = forward(1, 0.5, 1, 0, 'ReLU');
+  assert.deepEqual(result.hidden, [0, 0, 2.8, 1.2]);
+  assert(Math.abs(result.outputs[0] - 1 / (1 + Math.exp(-1))) < 1e-8);
+});

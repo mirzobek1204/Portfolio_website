@@ -23,34 +23,37 @@ export const profile = {
 };
 
 export const skills = [
-  ['Core languages', ['Python', 'C++', 'JavaScript'], 'bot'],
+  ['Programming languages', ['Python', 'C++', 'JavaScript']],
   [
-    'Interface design',
-    ['HTML5', 'CSS3', 'Bootstrap', 'Tailwind CSS', 'UI/UX design'],
-    'pizza',
+    'Frontend and design',
+    ['HTML5', 'CSS3', 'Bootstrap', 'Tailwind CSS', 'UI/UX Design'],
   ],
-  ['Project frameworks', ['React', 'Next.js', 'FastAPI', 'Flask'], 'cinema'],
-  [
-    'Project tools',
-    ['TypeScript', 'Git', 'GitHub', 'Vite', 'Playwright'],
-    'edu',
-  ],
-  [
-    'Data in projects',
-    ['PostgreSQL', 'SQLite', 'Firebase', 'MongoDB'],
-    'money',
-  ],
-  ['Currently learning', ['Django', 'SQL'], null],
+  ['Currently learning', ['Django', 'SQL']],
 ];
 
 export const projects = [
   {
     id: 'cinema',
+    icon: 'play',
+    gallery: [
+      'Live discovery page',
+      'Live movie catalog',
+      'Player quality controls · Local test capture',
+      'Live search results',
+    ],
     name: 'CINEMA',
     type: 'Streaming platform',
     status: 'Release candidate',
     groups: ['Featured', 'Full-stack', 'Python'],
-    stack: ['Next.js', 'FastAPI', 'PostgreSQL', 'TypeScript', 'HLS.js'],
+    stack: [
+      'Next.js',
+      'FastAPI',
+      'PostgreSQL',
+      'TypeScript',
+      'HLS.js',
+      'SQLite',
+      'Playwright',
+    ],
     live: 'https://cinema-v4-xi.vercel.app/',
     role: 'Full-stack development',
     intro:
@@ -66,11 +69,24 @@ export const projects = [
   },
   {
     id: 'med',
+    icon: 'heart-pulse',
+    gallery: [
+      'Live doctor search and services',
+      'Mobile search · Public prototype',
+      'Doctor filters · Sample profiles',
+    ],
     name: 'MedUZ',
     type: 'Digital health',
     status: 'Prototype',
     groups: ['Featured', 'Full-stack', 'UI/UX'],
-    stack: ['JavaScript', 'HTML5', 'CSS3', 'Fetch API'],
+    stack: [
+      'JavaScript',
+      'HTML5',
+      'CSS3',
+      'Cloudflare Workers',
+      'D1',
+      'SQLite',
+    ],
     live: 'https://meduz-mirzo-health.mirzobek-qur-3398.chatgpt.site/',
     intro:
       'A digital health prototype that brings doctor search, appointments and a shared clinic queue into one place.',
@@ -82,15 +98,27 @@ export const projects = [
       'A refresh should not create another ticket. Browser identities and room state keep visits separate, and the desk controls when the queue advances.',
     scope:
       'The prototype’s AI assistant concept uses rules to guide navigation and doctor searches. This is a software prototype with no clinical validation. The demonstration uses fictional tickets.',
-    shot: 'Public prototype',
   },
   {
     id: 'edu',
+    icon: 'graduation-cap',
+    gallery: [
+      'Local landing page',
+      'Student dashboard · Demo account',
+      'Learning library · Demo account',
+    ],
     name: 'EduSphere',
     type: 'Education',
     status: 'Frontend prototype',
     groups: ['Featured', 'Frontend', 'AI', 'UI/UX'],
-    stack: ['JavaScript', 'CSS3', 'LocalStorage', 'React', 'TypeScript'],
+    stack: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'JavaScript',
+      'CSS3',
+      'LocalStorage',
+    ],
     repo: 'EduSphere_uz',
     role: 'Frontend development',
     intro:
@@ -103,28 +131,11 @@ export const projects = [
       'A useful recommendation needs an explanation. The matching service breaks down its weights so students can see why a partner fits. Quizzes and study goals persist in local storage.',
     scope:
       'The pictured JavaScript version simulates tutor responses locally. The repository also includes a React and TypeScript implementation. The quiz and campus event planner here use sample data.',
-    shot: 'Local JavaScript build',
-  },
-  {
-    id: 'home',
-    name: 'UzHome',
-    type: 'Real estate',
-    status: 'Concept',
-    groups: ['Frontend', 'UI/UX'],
-    stack: ['HTML5', 'CSS3', 'JavaScript'],
-    intro:
-      'A rental marketplace concept for students looking for a room and families searching for a home.',
-    problem:
-      'A rental search can mix shared rooms with entire homes, making prices hard to compare.',
-    solution:
-      'The proposed flow separates student accommodation and family rentals, then narrows listings by location. Profiles, owner messaging and listing moderation are part of the concept.',
-    challenge:
-      'Rent per room and rent for the whole property need distinct labels. This interactive sketch keeps the price basis next to every result.',
-    scope:
-      'I designed this sample search from my marketplace brief. The technologies listed here apply to the demo only. All listings and prices are fictional.',
   },
   {
     id: 'pizza',
+    icon: 'pizza',
+    gallery: ['Live landing page', 'Menu and ordering options'],
     name: 'Qaroqchi Pizza',
     type: 'Food ordering',
     status: 'Interactive demo',
@@ -143,15 +154,19 @@ export const projects = [
       'Two sizes of the same pizza have different prices. Each cart line tracks the selected option and quantity so editing one line keeps the total accurate.',
     scope:
       'The public menu simulates submission. The cart here uses a separate sample size and price list in Uzbek soʻm. No order is placed.',
-    shot: 'Public menu',
   },
   {
     id: 'market',
+    icon: 'chart-no-axes-column',
+    gallery: [
+      'Local team dashboard · December sample',
+      'Salary comparisons · Local dashboard',
+    ],
     name: 'MarketLens',
     type: 'Data science',
     status: 'Team project',
     groups: ['Data science'],
-    stack: ['JavaScript', 'Data visualization', 'CSV'],
+    stack: ['JavaScript', 'HTML5', 'CSS3', 'CSV export'],
     intro:
       'An interactive study of IT vacancies in Uzbekistan, comparing roles, skill requirements and disclosed salaries.',
     problem:
@@ -162,10 +177,15 @@ export const projects = [
       'Of 373 reviewed postings in the local dataset, 85 list pay and only 71 meet the model’s criteria. The methods view explains title screening, keyword limitations and how salary ranges were handled.',
     scope:
       'Counts are from the December 2026 team dashboard. The original postings were not independently revalidated. Student profiles and the miniature salary chart here are simulated.',
-    shot: 'Local team dashboard',
   },
   {
     id: 'money',
+    icon: 'wallet',
+    gallery: [
+      'Public PulPulse sign-in',
+      'Local dashboard · Fictional expenses',
+      'Local budget and insights · Fictional expenses',
+    ],
     name: 'MoneyMap',
     type: 'Personal finance',
     status: 'Web app',
@@ -183,11 +203,34 @@ export const projects = [
     challenge:
       'Both pages need consistent totals. Shared functions handle expense records, currency formatting and translations, with local storage and an optional Firebase adapter.',
     scope:
-      'The public page opens at sign-in. The preview uses a fictional monthly budget in soʻm and stores nothing.',
-    shot: 'Public sign-in screen',
+      'The public page opens at sign-in. The dashboard screenshots use fictional local data. The preview uses a fictional monthly budget in soʻm and stores nothing.',
+  },
+  {
+    id: 'home',
+    icon: 'house',
+    gallery: [
+      'Design concept · Fictional listings and illustrative photography',
+    ],
+    name: 'UzHome',
+    type: 'Real estate',
+    status: 'Concept',
+    groups: ['Frontend', 'UI/UX'],
+    stack: ['HTML5', 'CSS3', 'JavaScript'],
+    intro:
+      'A rental marketplace concept for students looking for a room and families searching for a home.',
+    problem:
+      'A rental search can mix shared rooms with entire homes, making prices hard to compare.',
+    solution:
+      'The proposed flow separates student accommodation and family rentals, then narrows listings by location. Profiles, owner messaging and listing moderation are part of the concept.',
+    challenge:
+      'Rent per room and rent for the whole property need distinct labels. This interactive sketch keeps the price basis next to every result.',
+    scope:
+      'I designed this sample search from my marketplace brief. The technologies listed here apply to the demo only. All listings and prices are fictional.',
   },
   {
     id: 'bot',
+    icon: 'send',
+    gallery: ['Telegram simulation · Illustrative messages and sample answers'],
     name: 'Telegram Test Bot',
     type: 'Study tools',
     status: 'Source available',

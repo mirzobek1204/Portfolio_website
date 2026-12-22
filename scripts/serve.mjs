@@ -34,7 +34,9 @@ http
           : 'no-cache',
         'Content-Length': fs.statSync(full).size,
       });
-      fs.createReadStream(full).pipe(res);
+      fs.createReadStream(full)
+        .on('error', () => res.destroy())
+        .pipe(res);
     } catch {
       res.writeHead(404).end('Page not found');
     }

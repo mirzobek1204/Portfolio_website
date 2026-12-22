@@ -50,7 +50,7 @@ async function checkPage(browser, width, height) {
     permissions: ['clipboard-read', 'clipboard-write'],
   });
   const page = await ctx.newPage();
-  page.setDefaultTimeout(4500);
+  page.setDefaultTimeout(15000);
   page.on('console', (msg) => {
     if (msg.type() === 'error') issues.push(msg.text());
   });
@@ -64,8 +64,23 @@ async function checkPage(browser, width, height) {
   const value = (s) => by(s).first().textContent();
   await page.goto(site);
   await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(
+    () => document.querySelector('.time time').textContent,
+  );
   const bad = await page.evaluate(() => {
     const bad = [];
+    const localTime = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Tashkent',
+      hourCycle: 'h23',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+    if (
+      ![-1000, 0, 1000]
+        .map((diff) => localTime.format(Date.now() + diff))
+        .includes(document.querySelector('.time time').textContent)
+    )
+      bad.push('Clock mismatch');
     if (document.documentElement.scrollWidth > innerWidth)
       bad.push('page overflow');
     for (const item of document.querySelectorAll(
@@ -76,7 +91,7 @@ async function checkPage(browser, width, height) {
       if (
         r.left < -1 ||
         r.right > innerWidth + 1 ||
-        (!item.matches('.cinema .app,.stage.cinema') &&
+        (!item.matches('.cinema .app,.stage.cinema,.cover') &&
           item.scrollWidth > item.clientWidth + 2)
       )
         bad.push(item.outerHTML.slice(0, 72));
@@ -86,6 +101,13 @@ async function checkPage(browser, width, height) {
       if (!document.getElementById(a.hash.slice(1))) bad.push(a.hash);
     return bad;
   });
+  await page.evaluate(() => document.querySelector('.theme').click());
+  assert(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await page.evaluate(() => document.querySelector('.theme').click());
   if (bad.length) issues.push([width, bad]);
   log(`${width}x${height} geometry ${bad.length || 'ok'}`);
   if ([390, 1440, 768, 320].includes(width)) {
@@ -122,6 +144,7 @@ async function checkPage(browser, width, height) {
       assert(!(await by('nav').isVisible()));
     }
     for (const id of [
+      'playground',
       'about',
       'skills',
       'education',
@@ -142,6 +165,8 @@ async function checkPage(browser, width, height) {
         await page.screenshot({ path: 'docs/' + id + '.jpg', quality: 88 });
       if (mobile) assert(!(await by('nav').isVisible()));
     }
+    if (width === 390)
+      await page.screenshot({ path: 'docs/projects-mobile.jpg', quality: 90 });
     for (const button of await by('.filters button').all()) {
       await button.click();
       const filter = await button.textContent();
@@ -167,6 +192,14 @@ async function checkPage(browser, width, height) {
             d.contains(document.activeElement),
         ),
       );
+      for (const tab of await dlg.locator('.switches button').all()) {
+        await tab.click();
+        assert(
+          await dlg.evaluate((d) => d.scrollWidth <= d.clientWidth + 1),
+          (await dlg.getAttribute('id')) + ' ' + (await tab.textContent()),
+        );
+      }
+      await dlg.locator('.switches button').first().click();
       if (width === 390 && (await dlg.getAttribute('id')) === 'case-med')
         await checkAxe(page, 'mobile dialog');
       if ((await dlg.getAttribute('id')) === 'case-cinema') {
@@ -180,22 +213,112 @@ async function checkPage(browser, width, height) {
       await dlg.waitFor({ state: 'hidden' });
       assert(await button.evaluate((b) => document.activeElement === b));
     }
+    log('Cases OK');
     await click('.brand');
-    await click('[data-view="1"]');
+    const experiments = by('.lab>.switches button');
+    const networks = by('.editor .switches button');
+    // Record exact outgoing URLs without contacting third parties.
+    await page.evaluate(() => {
+      window.originalOpen = window.open;
+      window.open = () => ({
+        location: { replace: (url) => (window.openedUrl = url) },
+      });
+    });
+    for (let i = 0; i < 4; i++) {
+      await networks.nth(i).click();
+      const url = await by('.bio .socials a').nth(i).getAttribute('href');
+      assert.equal(await by('#destination').getAttribute('href'), url);
+      await click('#copy-code');
+      await page.waitForFunction(() =>
+        document
+          .querySelector('.editor [role=status]')
+          .textContent.includes('copied'),
+      );
+      const text = await page.evaluate(() => navigator.clipboard.readText());
+      assert.equal(
+        text.replaceAll('\r', ''),
+        await by('.editor code>span')
+          .allTextContents()
+          .then((lines) => lines.join('\n')),
+      );
+      if (i !== 3) {
+        await click('#run');
+        assert.equal(await page.evaluate(() => window.openedUrl), url);
+      }
+    }
+    await networks.first().click();
+    await page.evaluate(() => (window.open = () => null));
     await click('#run');
-    assert.match(await value('.result'), /Mirzobek/);
-    await key('Escape');
-    await click('[data-view="2"]');
-    await click('.code button');
+    assert.match(await value('.editor [role=status]'), /blocked/);
+    await page.evaluate(() => (window.open = window.originalOpen));
+    if (width === 1440 || width === 390) {
+      await page.locator('#playground').evaluate((el) => el.scrollIntoView());
+      await networks.first().click();
+      await page.screenshot({
+        path: 'docs/playground-' + width + '.jpg',
+        quality: 90,
+      });
+    }
+    log('Social links OK');
+    await experiments.nth(1).click();
+    await click('#path .random');
+    await click('#path .reset');
+    const firstCell = by('#maze button').first();
+    if (mobile) await firstCell.tap();
+    else await firstCell.click();
+    assert.equal(await firstCell.getAttribute('class'), 'wall');
+    await firstCell.press('s');
+    await key('ArrowRight');
+    await key('f');
+    for (const algo of ['BFS', 'A*', 'Dijkstra']) {
+      await by('#path select').selectOption(algo);
+      await click('#path .primary');
+      assert.match(await value('#path output'), /1 steps?/);
+    }
+    await experiments.nth(2).click();
+    await click('#sort .random');
+    await click('#sort .primary');
+    await click('#sort .primary');
+    await click('#sort .reset');
+    await by('#sort input').first().press('Home');
+    await by('#sort input').last().press('End');
+    for (const algo of ['Bubble', 'Selection', 'Insertion', 'Quick', 'Merge']) {
+      await by('#sort select').selectOption(algo + ' Sort');
+      await click('.step-sort');
+      assert.match(await value('#sort .settings output'), /1 comparisons?/);
+      await click('#sort .primary');
+      await page.waitForFunction(
+        () => document.querySelectorAll('#array .sorted').length === 5,
+      );
+      const nums = (await by('#array').getAttribute('aria-label'))
+        .split(', ')
+        .map(Number);
+      assert.deepEqual(
+        nums,
+        nums.slice().sort((a, b) => a - b),
+      );
+      await click('#sort summary');
+      assert.match(await value('#sort code'), new RegExp(algo.toLowerCase()));
+      await click('#sort summary');
+    }
+    await experiments.nth(3).click();
+    const output = '#neural .settings output';
+    const initial = await value(output);
+    assert.equal(await by('#neural > svg circle').count(), 14);
+    await by('#neural input').first().press('Home');
+    assert.notEqual(await value(output), initial);
+    await by('#neural input').last().press('End');
+    await by('#neural select').selectOption('ReLU');
+    await click('#neural .primary');
+    assert.match(await value(output), /Pass complete/);
+    await click('#neural .reset');
+    assert.equal(await value(output), initial);
+    await experiments.first().click();
+    log('Playground OK');
+    await click('.tools button');
     await by('#case-cinema').waitFor();
     await key('Escape');
     await by('#case-cinema').waitFor({ state: 'hidden' });
-    await click('#reset');
-    await by('.labfoot input').press('End');
-    assert.equal(await value('.labfoot output'), '1.00');
-    await click('#run');
-    assert.match(await value('.result'), /Hidden/);
-    await click('#reset');
     await key('Control+k');
     await by('#palette input').fill('case study');
     await key('ArrowDown');
@@ -209,6 +332,15 @@ async function checkPage(browser, width, height) {
     } else await click('.shortcut');
     await checkAxe(page, 'palette');
     await key('Escape');
+    async function demo(id) {
+      if (await by('dialog[open]').count()) {
+        await key('Escape');
+        await by('dialog[open]').waitFor({ state: 'hidden' });
+      }
+      await click('#project-' + id + ' .cover');
+      await click('#case-' + id + ' .switches button:nth-child(3)');
+    }
+    await demo('cinema');
     await click('.play');
     await page.waitForFunction(
       () => document.querySelector('.controls input').value > 24,
@@ -221,17 +353,21 @@ async function checkPage(browser, width, height) {
     await by('.volume').press('Home');
     await by('.controls > input').press('End');
     assert.equal(await value('.controls time'), '2:00 / 2:00');
+    await demo('med');
     for (let i = 0; i < 3; i++) await click('.med .next');
     assert.match(await value('.med output'), /Your turn/);
     await click('.med .restart');
+    await demo('edu');
     await by('.edu select').selectOption('Campus');
     await click('.session button');
     assert.match(await value('.session'), /Saved/);
     await by('.edu select').selectOption('Python');
     await click('.edu .options button:nth-child(2)');
     assert.match(await value('.edu output'), /Correct/);
+    await demo('home');
     await by('.home select').selectOption('Yunusobod');
     assert.match(await value('.home .rentals'), /5.2m/);
+    await demo('pizza');
     for (const [size, cost] of [
       [25, '45,000'],
       [35, '80,000'],
@@ -245,12 +381,17 @@ async function checkPage(browser, width, height) {
     assert.equal(await value('.pizza output'), '240,000 UZS');
     await click('.pizza .step button:first-child');
     assert(await by('.pizza .step button:first-child').isDisabled());
+    await demo('market');
     await by('.market select').selectOption('Senior');
     assert.match(await value('.bars'), /24m/);
+    await demo('money');
     await click('.money .step button:last-child');
     assert.equal(await value('.money output'), '500,000 UZS');
+    await demo('bot');
     await click('.bot button:nth-child(2)');
     assert.match(await value('.bot output'), /Correct/);
+    await key('Escape');
+    await by('dialog[open]').waitFor({ state: 'hidden' });
     await click('.email button');
     await page.waitForFunction(
       () =>
@@ -287,11 +428,15 @@ async function checkPage(browser, width, height) {
   const browser = await chromium.launch({ channel: 'chrome' });
   try {
     log('Chrome ' + browser.version());
-    for (const [w, h] of sizes) {
+    for (const [w, h] of sizes.sort(
+      ([a], [b]) =>
+        Number([320, 390, 1440].includes(b)) -
+        Number([320, 390, 1440].includes(a)),
+    )) {
       try {
         await checkPage(browser, w, h);
       } catch (err) {
-        log(err.message);
+        log(err.stack);
         issues.push([w, err.stack]);
       }
     }

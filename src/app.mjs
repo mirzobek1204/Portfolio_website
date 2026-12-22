@@ -1,4 +1,4 @@
-import './lab.mjs';
+import './lab.mjs?v=3.1.0';
 import './demos.mjs';
 const one = (s, root = document) => root.querySelector(s);
 const all = (s, root = document) => [...root.querySelectorAll(s)];
@@ -124,7 +124,7 @@ const palette = one('#palette');
 function modalChanged() {
   document.dispatchEvent(new Event('portfolio:modal'));
 }
-let trigger, preview;
+let trigger;
 // Native dialogs provide focus trapping. History also supports deep links and Forward.
 function route() {
   const target = document.getElementById(location.hash.slice(1));
@@ -132,16 +132,11 @@ function route() {
   if (previous && previous !== target) {
     previous.close();
     trigger?.focus({ preventScroll: true });
-    if (preview) {
-      const stage = preview;
-      requestAnimationFrame(() => stage.scrollIntoView({ block: 'center' }));
-      preview.focus({ preventScroll: true });
-      preview = null;
-    }
   }
   if (target?.matches('article dialog') && !target.open) {
     if (target.closest('article').hidden) filters[0].click();
     target.showModal();
+    one('.switches button', target).click();
     target.scrollTop = 0;
   }
   modalChanged();
@@ -159,9 +154,8 @@ function closeCase(d) {
     d.closest('article').scrollIntoView({ block: 'start' });
   }
 }
-for (const button of all('.read,[data-case]')) {
-  button.onclick = () =>
-    openCase(button.dataset.case || button.dataset.dialog.slice(5), button);
+for (const button of all('[data-case]')) {
+  button.onclick = () => openCase(button.dataset.case, button);
 }
 for (const d of all('dialog')) {
   const close = () => (d === palette ? d.close() : closeCase(d));
@@ -184,11 +178,18 @@ for (const d of all('dialog')) {
     )
       close();
   };
-  if (d !== palette)
-    one('.try', d).onclick = () => {
-      preview = one('.app', d.closest('article'));
-      close();
-    };
+  const tabs = all('.switches button', d);
+  tabs.forEach(
+    (button, index) =>
+      (button.onclick = () => {
+        tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', i === index));
+        all('.chapter', d).forEach(
+          (chapter, i) => (chapter.hidden = i !== index),
+        );
+        d.scrollTop = 0;
+        modalChanged();
+      }),
+  );
 }
 addEventListener('popstate', route);
 addEventListener('hashchange', schedule);

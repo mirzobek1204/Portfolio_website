@@ -1,3 +1,21 @@
+# Portfolio 3.1 verification
+
+The production build generates eight project entries. Run the tests in the README with the local server running. Browser screenshots are from Chrome, using CSS viewport sizes and emulated touch.
+
+## Review guide
+
+- [Desktop](desktop.png) · [Mobile](mobile.png) · [Light](light.png) · [Narrow](320.png) · [Tablet](768.png)
+- [Project list](projects.jpg) · [Mobile projects](projects-mobile.jpg) · [Case study](case.jpg) · [Skills](skills.jpg)
+- [Playground](playground-1440.jpg) · [Mobile playground](playground-390.jpg)
+
+The Node suite checks project records, résumé score exclusions, sample prices and filters, three grid searches, five sorting generators and neural calculations. The browser suite measures overflow, samples accessibility with axe, checks the Urgench display against Asia/Tashkent and exercises both themes, menus, history, copy actions, downloads, experiments and project demos.
+
+During review, Chrome also opened the profile destinations in isolated tabs with the outgoing requests intercepted locally. A browser navigation event confirmed the email URI. No message was sent. Touch events moved the start and flag and drew a continuous line while the window scroll position stayed fixed.
+
+The screenshot provenance and demo limitations are in [the project review](PROJECTS.md). The archived Lighthouse report below describes the previous release.
+
+---
+
 # Portfolio 3.0 verification
 
 Tested locally on Windows on 21 December 2026 with Node 26.15, Chrome 159 and Playwright 1.57. The initial local build passed its original browser suite before the redesign.
