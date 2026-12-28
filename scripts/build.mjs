@@ -69,6 +69,12 @@ function card(project) {
     stack,
     repo,
     live,
+    liveLabel,
+    branch,
+    highlight,
+    previewNote,
+    codeLabel,
+    android,
     role,
     problem,
     solution,
@@ -77,13 +83,29 @@ function card(project) {
     gallery,
     intro,
   } = project;
-  const links = `${repo ? ext(p.github + '/' + repo, 'Code') : ''}${live ? ext(live, 'Live demo') : ''}`;
+  const source = repo && p.github + '/' + repo + (branch ? '/tree/' + branch : '');
+  const release = android && android.releases + '/tag/v' + android.version;
+  const apk = android && android.releases + '/download/v' + android.version + '/CINEMA.apk';
+  const links = [
+    apk && `<a class="apk" href="${apk}" aria-label="Download APK for CINEMA on Android">${icon('download')}Download APK</a>`,
+    source && ext(source, codeLabel || 'Code'),
+    live && ext(live, liveLabel || 'Live demo'),
+  ].filter(Boolean).join('');
+  const releaseInfo = android ? `<section class="release" aria-label="Android release">
+    <h3>CINEMA ${android.version} · Build ${android.build}</h3>
+    <p>Android ${android.minVersion}+ · ${(android.bytes / 1048576).toFixed(2)} MiB · Universal APK</p>
+    <p>Open CINEMA.apk to install the app. For updates, open About CINEMA. The updater can resume interrupted downloads.</p>
+    ${ext(release, 'Release notes and SHA-256')}
+  </section>` : '';
+  const update = android
+    ? `Android v${android.version} · ${(android.bytes / 1048576).toFixed(2)} MiB`
+    : highlight;
   const cover = id === 'money' ? 'money2' : id;
   const concept = ['home', 'bot'].includes(id);
   const sections = [
     [
       'Overview',
-      `<p>${intro}</p>${[
+      `<p>${intro}</p>${releaseInfo}${previewNote ? `<p class="preview-note">${previewNote}</p>` : ''}${[
         ['Objective', notes[id][0]],
         ['Problem', problem],
         ['Solution', solution],
@@ -116,6 +138,7 @@ function card(project) {
   </button>
   <div class="summary"><h3 id="title-${id}">${name}</h3><span>${id === 'bot' ? 'Simulation' : id === 'money' ? 'Sample data' : status}</span></div>
   <p class="tech">${id === 'home' ? 'Demo · ' : ''}${stack.slice(0, 3).join(' · ')}</p>
+  ${update ? `<p class="project-update">${update}</p>` : ''}
   <div class="actions"><button class="read" aria-haspopup="dialog" data-case="${id}">Case study ${icon('arrow-right')}</button>${links}</div>
   <dialog id="case-${id}" aria-labelledby="case-title-${id}"><div class="dialog-top"><small>Project case study</small><form method="dialog"><button class="circle" aria-label="Close case study" autofocus>${icon('x')}</button></form></div>
   <div class="story"><h2 id="case-title-${id}">${name}</h2><p>${status}${role ? ' · ' + role : ''}</p>
@@ -155,7 +178,7 @@ const html = `<!DOCTYPE html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="media/mark.svg"><link rel="preload" href="media/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script>let theme=matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';try{theme=localStorage.getItem('theme')||theme}catch{}document.documentElement.dataset.theme=theme</script>
-<link rel="stylesheet" href="style.css?v=3.1.1"><link rel="stylesheet" href="demos.css?v=3.1.1"><link rel="modulepreload" href="src/wave.mjs?v=3.1.1">
+<link rel="stylesheet" href="style.css?v=3.1.2"><link rel="stylesheet" href="demos.css?v=3.1.1"><link rel="modulepreload" href="src/wave.mjs?v=3.1.1">
 <link rel="modulepreload" href="src/lab.mjs?v=3.1.1">
 <script type="module" src="src/app.mjs?v=3.1.1"></script>
 <noscript><style>.filters,.search,#menu,.theme,.read,.cover,#playground,.tools,#rotate,.email button{display:none}.app{pointer-events:none}.availability i:after,.availability i:before,.pulse{animation:none} @media(max-width:960px){header{position:static}.bar{flex-wrap:wrap;height:auto}nav{display:flex;position:static;flex-wrap:wrap;order:4;width:100%;gap:0;padding:0}nav a{padding:0 9px}nav a svg{display:none}}</style></noscript>
@@ -185,17 +208,20 @@ const html = `<!DOCTYPE html>
 <div class="activity"><div><h3>${icon('github')} On GitHub</h3>${ext(p.github + '?tab=repositories', 'Public repositories')}</div>
 <div>${[
   ['edu', 'JavaScript', 'Dec 2026'],
-  ['pizza', 'HTML', 'Oct 2026'],
+  ['pizza', 'JavaScript', 'Dec 2026'],
   ['money', 'JavaScript', 'May 2026'],
   ['bot', 'Python', 'Apr 2026'],
 ]
   .map(
-    ([id, lang, date]) =>
-      `<a href="${p.github}/${projects.find((x) => x.id === id).repo}">${projects.find((x) => x.id === id).repo}<span>${lang}</span><time>${date}</time>${icon('arrow-up-right')}</a>`,
+    ([id, lang, date]) => {
+      const { repo, branch } = projects.find((x) => x.id === id);
+      const path = branch ? repo + '/tree/' + branch : repo;
+      return `<a href="${p.github}/${path}">${repo}<span>${lang}</span><time>${date}</time>${icon('arrow-up-right')}</a>`;
+    },
   )
   .join(
     '',
-  )}<small>Latest commit dates at review · December 2026</small></div></div>
+  )}<small>Reviewed branches · December 2026</small></div></div>
 </section>
 <section class="wrap block split" id="about"><div>${heading('03', 'Profile', 'About me')}<div class="location">${icon('map-pin')} ${p.city}</div></div>
 <div><p class="lead">I’m a second-year Artificial Intelligence student at ${p.university} with two years of hands-on programming experience.</p>

@@ -1,8 +1,8 @@
 // Design goal and takeaway are kept separate from verified implementation details.
 export const notes = {
   cinema: [
-    'Resume a film with its playback preferences intact.',
-    'Treat discovery, authorization and playback as separate states. Each needs its own error message and recovery path.',
+    'Help viewers find a film, follow its availability and resume playback.',
+    'A small patch saves bandwidth only when the installed build matches. Check the build first and keep a full download available.',
   ],
   med: [
     'Show patients how far away their turn is.',
@@ -17,8 +17,8 @@ export const notes = {
     'A shared room can look cheaper than a family flat for an entirely different reason. Keep the price unit visible during filtering.',
   ],
   pizza: [
-    'Check the order total before checkout.',
-    'Store size alongside the product identifier so two kinds of the same pizza can coexist in the cart.',
+    'Let customers follow an order from the menu to pickup or delivery.',
+    'Saving an order and notifying the kitchen are separate steps. A dropped connection should never make an order disappear.',
   ],
   market: [
     'Compare the job options behind a salary estimate.',

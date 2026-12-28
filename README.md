@@ -8,6 +8,12 @@ I’m an Artificial Intelligence student at Al-Khwarizmi University in Urgench. 
 
 [Mobile](docs/mobile.png) · [Navigation](docs/menu.png) · [Light theme](docs/light.png) · [Interactive projects](docs/projects.jpg) · [Case study](docs/case.jpg)
 
+## Local preview
+
+The first two cards feature CINEMA for web and Android and the Qaroqchi Pizza V2 preview. The APK button opens the official GitHub release asset. The V2 code link opens the review branch. The public V1 menu is a separate demo.
+
+To preview without installing dependencies, use Node.js 24 or newer and run `node scripts/build.mjs` followed by `node scripts/serve.mjs`. Visit [Selected projects](http://127.0.0.1:4173/#projects). Public links need an internet connection.
+
 ## Explore
 
 - Run or copy one of four fixed JavaScript examples. Run uses only the profile links in the static page. The preview link works independently of pop-up permissions.

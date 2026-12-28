@@ -323,9 +323,9 @@ async function checkPage(browser, width, height) {
     await by('#palette input').fill('case study');
     await key('ArrowDown');
     await key('Enter');
-    await by('#case-med').waitFor();
+    await by('#case-pizza').waitFor();
     await key('Escape');
-    await by('#case-med').waitFor({ state: 'hidden' });
+    await by('#case-pizza').waitFor({ state: 'hidden' });
     if (mobile) {
       await click('#menu');
       await click('nav .search');

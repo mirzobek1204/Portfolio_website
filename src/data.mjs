@@ -36,18 +36,19 @@ export const projects = [
     id: 'cinema',
     icon: 'play',
     gallery: [
-      'Live discovery page',
-      'Live movie catalog',
+      'Web app · Movie discovery',
+      'Web app · Catalog',
       'Player quality controls · Local test capture',
-      'Live search results',
+      'Web app · Search results',
     ],
     name: 'CINEMA',
     type: 'Streaming platform',
-    status: 'Release candidate',
-    groups: ['Featured', 'Full-stack', 'Python'],
+    status: 'Web + Android',
+    groups: ['Featured', 'Full-stack', 'Python', 'Android'],
     stack: [
       'Next.js',
       'FastAPI',
+      'React Native',
       'PostgreSQL',
       'TypeScript',
       'HLS.js',
@@ -55,17 +56,53 @@ export const projects = [
       'Playwright',
     ],
     live: 'https://cinema-v4-xi.vercel.app/',
+    liveLabel: 'Web app',
+    android: {
+      version: '1.1.6',
+      build: 8,
+      bytes: 32916332,
+      minVersion: '7.0',
+      releases: 'https://github.com/mirzobek1204/CINEMA-Releases/releases',
+    },
+    role: 'Full-stack and Android development',
+    intro:
+      'Watch films on the web or Android, save your progress and get an alert when a requested title becomes available.',
+    problem:
+      'A film can appear in search before it is available to watch. Viewers need a way to follow it without repeating the search.',
+    solution:
+      'FastAPI checks playback availability separately from catalog search. The web player supports adaptive HLS, quality controls and subtitles. Android adds Google sign-in, movie requests and availability alerts.',
+    challenge:
+      'The universal APK shrank from 64.04 MiB in 1.1.4 to 31.39 MiB in 1.1.6 across four CPU architectures. Users on 1.1.5 R2 can fetch a 3.42 MiB patch. If patching fails, the updater offers the full APK.',
+    scope:
+      'The screenshots show the web app. This player demo uses original artwork and a local timer. The Android download comes from GitHub Releases.',
+  },
+  {
+    id: 'pizza',
+    icon: 'pizza',
+    gallery: ['V2 storefront · Local preview', 'V2 categories and captain’s picks · Local preview'],
+    name: 'Qaroqchi Pizza',
+    type: 'Food ordering',
+    status: 'V2 preview',
+    groups: ['Featured', 'Full-stack', 'Frontend', 'UI/UX'],
+    stack: ['Node.js', 'Express', 'SQLite', 'JavaScript', 'Server-Sent Events', 'PWA'],
+    repo: 'qaroqchi_pizza_menu',
+    branch: 'release/qaroqchi-pizza-v2',
+    live: 'https://mirzobek1204.github.io/qaroqchi_pizza_menu/',
+    liveLabel: 'V1 menu',
+    codeLabel: 'V2 code',
+    highlight: '32 menu items · Real-time order alerts',
+    previewNote: 'V2 runs locally. The public menu shows the earlier V1 demo.',
     role: 'Full-stack development',
     intro:
-      'A movie discovery and streaming platform with a custom player, multilingual subtitles and saved playback progress.',
+      'Customers browse 32 menu items and track their orders. Staff manage the menu and get new order alerts in a live dashboard.',
     problem:
-      'Finding a film and watching it are separate problems. A search result can have rich metadata without a playable source.',
+      'A restaurant needs to update prices and availability throughout the day while making sure staff notice each incoming order.',
     solution:
-      'The Next.js interface searches TMDB through FastAPI. A separate playback layer checks source availability. Accounts keep library items and viewing progress in server storage.',
+      'The storefront and admin dashboard share an Express API and a SQLite database. The mobile menu includes personalized picks and shows an offline message when the connection drops. Customers can pick a size, apply a promo code and choose delivery or pickup. Staff can pause a dish and update order status.',
     challenge:
-      'Switching quality or subtitles should preserve the viewing position. The player exposes adaptive HLS controls and caption preferences, with tests covering the player and backend services.',
+      'Server-sent events deliver new orders to the dashboard. A periodic check catches missed updates after a disconnect. Open tabs coordinate so staff hear a single alert on the same browser profile.',
     scope:
-      'The local 6.2 release candidate includes PostgreSQL and SQLite support. The public build may differ. Playback depends on available sources. This simulated player uses original artwork and a local clock and synthesized sound.',
+      'V2 is available for local review on the release branch. The public V1 menu simulates checkout. This cart demo uses the four sizes of Qaroqchi Mix Pizza and sends no orders.',
   },
   {
     id: 'med',
@@ -131,29 +168,6 @@ export const projects = [
       'A useful recommendation needs an explanation. The matching service breaks down its weights so students can see why a partner fits. Quizzes and study goals persist in local storage.',
     scope:
       'The pictured JavaScript version simulates tutor responses locally. The repository also includes a React and TypeScript implementation. The quiz and campus event planner here use sample data.',
-  },
-  {
-    id: 'pizza',
-    icon: 'pizza',
-    gallery: ['Live landing page', 'Menu and ordering options'],
-    name: 'Qaroqchi Pizza',
-    type: 'Food ordering',
-    status: 'Interactive demo',
-    groups: ['Frontend', 'UI/UX'],
-    stack: ['JavaScript', 'HTML5', 'CSS3', 'LocalStorage'],
-    repo: 'qaroqchi_pizza_menu',
-    live: 'https://mirzobek1204.github.io/qaroqchi_pizza_menu/',
-    role: 'Frontend development',
-    intro:
-      'A mobile ordering flow with a searchable menu, pizza sizes, saved favorites and a cart that updates as you order.',
-    problem:
-      'Customers need to see what a size change costs before moving to delivery details.',
-    solution:
-      'The menu filters products by category, opens a size picker and keeps the cart in local storage. A delivery form completes the demo checkout.',
-    challenge:
-      'Two sizes of the same pizza have different prices. Each cart line tracks the selected option and quantity so editing one line keeps the total accurate.',
-    scope:
-      'The public menu simulates submission. The cart here uses a separate sample size and price list in Uzbek soʻm. No order is placed.',
   },
   {
     id: 'market',

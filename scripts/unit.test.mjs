@@ -81,3 +81,16 @@ test('Adjustable neurons use actual hidden and output weights', () => {
   assert.deepEqual(result.hidden, [0, 0, 2.8, 1.2]);
   assert(Math.abs(result.outputs[0] - 1 / (1 + Math.exp(-1))) < 1e-8);
 });
+test('Featured links distinguish the Android APK, V2 source and V1 menu', () => {
+  const html = readFileSync('index.html', 'utf8');
+  const [cinema, pizza] = projects;
+  assert.equal(cinema.id, 'cinema');
+  assert.equal(pizza.id, 'pizza');
+  assert(pizza.groups.includes('Full-stack'));
+  assert(html.includes('https://github.com/mirzobek1204/CINEMA-Releases/releases/download/v1.1.6/CINEMA.apk'));
+  assert(html.includes('CINEMA 1.1.6 · Build 8'));
+  assert(html.includes('31.39 MiB'));
+  assert(!html.includes('.cdp'));
+  assert(html.includes('qaroqchi_pizza_menu/tree/release/qaroqchi-pizza-v2'));
+  assert(html.includes('V1 menu'));
+});

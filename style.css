@@ -951,6 +951,37 @@ article {
   font-size: 16px;
   margin-top: 7px;
 }
+.project-update {
+  color: var(--text);
+  font-size: 15px;
+  margin-top: 5px;
+}
+.actions .apk {
+  color: var(--text);
+  font-weight: 600;
+}
+.actions .apk svg {
+  color: var(--accent);
+}
+.story .release,
+.story .preview-note {
+  border-left: 2px solid var(--accent);
+  padding: 4px 0 4px 16px;
+  margin-top: 20px;
+}
+.story .release h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.story .release p {
+  margin-top: 6px;
+}
+.release a {
+  width: fit-content;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: 15px;
+}
 .tags {
   gap: 4px 16px;
   font-size: 15px;
