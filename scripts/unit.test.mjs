@@ -81,7 +81,7 @@ test('Adjustable neurons use actual hidden and output weights', () => {
   assert.deepEqual(result.hidden, [0, 0, 2.8, 1.2]);
   assert(Math.abs(result.outputs[0] - 1 / (1 + Math.exp(-1))) < 1e-8);
 });
-test('Featured links distinguish the Android APK, V2 source and V1 menu', () => {
+test('Featured links distinguish the two Android APKs, storefront and V3.1 source', () => {
   const html = readFileSync('index.html', 'utf8');
   const [cinema, pizza] = projects;
   assert.equal(cinema.id, 'cinema');
@@ -91,6 +91,16 @@ test('Featured links distinguish the Android APK, V2 source and V1 menu', () => 
   assert(html.includes('CINEMA 1.1.6 · Build 8'));
   assert(html.includes('31.39 MiB'));
   assert(!html.includes('.cdp'));
-  assert(html.includes('qaroqchi_pizza_menu/tree/release/qaroqchi-pizza-v2'));
-  assert(html.includes('V1 menu'));
+  assert(pizza.groups.includes('Android'));
+  assert.equal(pizza.android.version, '2.0.3');
+  assert.equal(pizza.android.bytes, 2313597);
+  const pizzaCard = html.match(/<article[^>]*id="project-pizza"[\s\S]*?<\/article>/)[0];
+  assert(pizzaCard.includes('qaroqchi_pizza_menu/tree/v2.0.3'));
+  assert(pizzaCard.includes('https://qaroqchi-pizza-x9de.onrender.com/'));
+  assert.equal(pizzaCard.split('https://github.com/mirzobek1204/qaroqchi_pizza_menu/releases/download/v2.0.3/Qaroqchi-Pizza-v2.0.3.apk').length - 1, 2);
+  assert(pizzaCard.includes('Qaroqchi Pizza 2.0.3 · Build 7'));
+  assert(pizzaCard.includes('2.21 MiB'));
+  assert(pizzaCard.includes('V3.1 is a tested release candidate'));
+  assert(!pizzaCard.includes('CINEMA.apk'));
+  assert(!pizzaCard.includes('V1 menu'));
 });

@@ -10,7 +10,7 @@ I’m an Artificial Intelligence student at Al-Khwarizmi University in Urgench. 
 
 ## Local preview
 
-The first two cards feature CINEMA for web and Android and the Qaroqchi Pizza V2 preview. The APK button opens the official GitHub release asset. The V2 code link opens the review branch. The public V1 menu is a separate demo.
+The first two cards feature CINEMA and Qaroqchi Pizza for web and Android. Each APK button opens its official GitHub release asset. Qaroqchi Pizza links to the Render storefront and its V3.1 candidate source (Android v2.0.3 tag); older screenshots are labeled separately.
 
 To preview without installing dependencies, use Node.js 24 or newer and run `node scripts/build.mjs` followed by `node scripts/serve.mjs`. Visit [Selected projects](http://127.0.0.1:4173/#projects). Public links need an internet connection.
 

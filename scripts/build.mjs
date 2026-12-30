@@ -82,19 +82,20 @@ function card(project) {
     scope,
     gallery,
     intro,
+    features,
   } = project;
   const source = repo && p.github + '/' + repo + (branch ? '/tree/' + branch : '');
   const release = android && android.releases + '/tag/v' + android.version;
-  const apk = android && android.releases + '/download/v' + android.version + '/CINEMA.apk';
+  const apk = android && android.releases + '/download/v' + android.version + '/' + (android.apkFile || 'CINEMA.apk');
   const links = [
-    apk && `<a class="apk" href="${apk}" aria-label="Download APK for CINEMA on Android">${icon('download')}Download APK</a>`,
+    apk && `<a class="apk" href="${apk}" aria-label="Download APK for ${name} on Android">${icon('download')}Download APK</a>`,
     source && ext(source, codeLabel || 'Code'),
     live && ext(live, liveLabel || 'Live demo'),
   ].filter(Boolean).join('');
   const releaseInfo = android ? `<section class="release" aria-label="Android release">
-    <h3>CINEMA ${android.version} · Build ${android.build}</h3>
-    <p>Android ${android.minVersion}+ · ${(android.bytes / 1048576).toFixed(2)} MiB · Universal APK</p>
-    <p>Open CINEMA.apk to install the app. For updates, open About CINEMA. The updater can resume interrupted downloads.</p>
+    <h3>${name} ${android.version} · Build ${android.build}</h3>
+    <p>Android ${android.minVersion}+ · ${(android.bytes / 1048576).toFixed(2)} MiB · ${android.packageLabel || 'Universal APK'}</p>
+    <p>${android.installNote || 'Open CINEMA.apk to install the app. For updates, open About CINEMA. The updater can resume interrupted downloads.'}</p>
     ${ext(release, 'Release notes and SHA-256')}
   </section>` : '';
   const update = android
@@ -111,7 +112,7 @@ function card(project) {
         ['Solution', solution],
       ]
         .map(([h, t]) => `<h3>${h}</h3><p>${t}</p>`)
-        .join('')}`,
+        .join('')}${features?.length ? `<h3>Key features</h3><ul>${features.map((feature) => `<li>${feature}</li>`).join('')}</ul>` : ''}`,
     ],
     [
       concept ? 'Preview' : 'Screenshots',
@@ -221,7 +222,7 @@ const html = `<!DOCTYPE html>
   )
   .join(
     '',
-  )}<small>Reviewed branches · December 2026</small></div></div>
+  )}<small>Reviewed source refs · December 2026</small></div></div>
 </section>
 <section class="wrap block split" id="about"><div>${heading('03', 'Profile', 'About me')}<div class="location">${icon('map-pin')} ${p.city}</div></div>
 <div><p class="lead">I’m a second-year Artificial Intelligence student at ${p.university} with two years of hands-on programming experience.</p>
