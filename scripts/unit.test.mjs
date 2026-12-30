@@ -98,9 +98,15 @@ test('Featured links distinguish the two Android APKs, storefront and V3.1 sourc
   assert(pizzaCard.includes('qaroqchi_pizza_menu/tree/v2.0.3'));
   assert(pizzaCard.includes('https://qaroqchi-pizza-x9de.onrender.com/'));
   assert.equal(pizzaCard.split('https://github.com/mirzobek1204/qaroqchi_pizza_menu/releases/download/v2.0.3/Qaroqchi-Pizza-v2.0.3.apk').length - 1, 2);
-  assert(pizzaCard.includes('Qaroqchi Pizza 2.0.3 · Build 7'));
+  assert(!pizzaCard.includes('Qaroqchi Pizza 2.0.3 · Build 7'));
+  assert(!pizzaCard.includes('Android v2.0.3'));
+  assert(!pizzaCard.includes('V3.1 code'));
+  const actions = pizzaCard.match(/<div class="actions">([\s\S]*?)<\/div>/)[1];
+  assert(actions.startsWith('<a href="https://qaroqchi-pizza-x9de.onrender.com/"'));
+  assert(actions.indexOf('Web app') < actions.indexOf('Download APK'));
+  assert(actions.indexOf('Download APK') < actions.indexOf('Case study'));
   assert(pizzaCard.includes('2.21 MiB'));
-  assert(pizzaCard.includes('V3.1 is a tested release candidate'));
+  assert(pizzaCard.includes('Some newer features are in a tested release candidate'));
   assert(!pizzaCard.includes('CINEMA.apk'));
   assert(!pizzaCard.includes('V1 menu'));
 });

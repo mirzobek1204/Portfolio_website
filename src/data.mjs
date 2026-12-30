@@ -79,7 +79,7 @@ export const projects = [
   {
     id: 'pizza',
     icon: 'pizza',
-    gallery: ['V2 storefront · Earlier local capture', 'V2 categories and captain’s picks · Earlier local capture'],
+    gallery: ['Storefront · Earlier local capture', 'Categories and captain’s picks · Earlier local capture'],
     name: 'Qaroqchi Pizza',
     type: 'Restaurant ordering platform',
     status: 'Web + Android',
@@ -89,7 +89,9 @@ export const projects = [
     branch: 'v2.0.3',
     live: 'https://qaroqchi-pizza-x9de.onrender.com/',
     liveLabel: 'Web app',
-    codeLabel: 'V3.1 code',
+    codeLabel: 'Source code',
+    prioritizeLive: true,
+    hideVersion: true,
     android: {
       version: '2.0.3',
       build: 7,
@@ -98,9 +100,9 @@ export const projects = [
       releases: 'https://github.com/mirzobek1204/qaroqchi_pizza_menu/releases',
       apkFile: 'Qaroqchi-Pizza-v2.0.3.apk',
       packageLabel: 'APK',
-      installNote: 'Download the signed APK and open it on Android. In-app updates depend on the server release settings. Versions 1.x use a different signing key and cannot be upgraded in place.',
+      installNote: 'Download the signed APK and open it on Android. In-app updates depend on the server release settings. Older installations signed with a different key cannot be upgraded in place.',
     },
-    previewNote: 'Web V3.0 was deployed to Render; V3.1 is a tested release candidate. Android v2.0.3 is published on GitHub. Maps, profile and delivery options depend on server configuration. Screenshots are from the earlier V2 preview.',
+    previewNote: 'The web app is deployed on Render and the Android APK is published on GitHub. Some newer features are in a tested release candidate; Maps, profile and delivery options depend on server configuration. Screenshots are from an earlier preview.',
     role: 'Full-stack and Android development',
     intro:
       'An Uzbek-language restaurant ordering platform for Qaroqchi Pizza in Beruniy. The responsive website, Android app and staff dashboard connect customer orders with day-to-day restaurant operations.',
@@ -112,13 +114,13 @@ export const projects = [
       'Customer ordering: responsive menu, size selection, persistent cart, cash checkout, pickup or delivery, order history and reorder.',
       'Live operations: four-stage order tracking, an active-order indicator, staff sound alerts, and menu and availability controls.',
       'Business tools: promotion scheduling and usage limits, customer reviews, configurable working hours, finance and Excel reporting, and printable QR order receipts.',
-      'V3.1 candidate: required customer profile, satellite map and draggable marker, Google Routes distance-based delivery quotes, configurable free-delivery threshold, and receipt formats for 58 mm, 80 mm and A4.',
+      'Release candidate: required customer profile, satellite map and draggable marker, Google Routes distance-based delivery quotes, configurable free-delivery threshold, and receipt formats for 58 mm, 80 mm and A4.',
       'Android: signed APK distribution, in-app update workflow, safe-area and keyboard handling, and shared customer ordering features.',
     ],
     challenge:
       'Order creation must remain consistent across retries and concurrent sessions. Transactional checks protect active-order and promotion limits; reconnect handling and periodic checks recover missed SSE updates. Isolated SQLite and PostgreSQL tests cover ordering and reporting.',
     scope:
-      'The production storefront is linked separately from the V3.1 candidate source. The portfolio cart below is a local simulation with sample prices and never submits an order.',
+      'The production storefront is linked separately from the release candidate source. The portfolio cart below is a local simulation with sample prices and never submits an order.',
   },
   {
     id: 'med',

@@ -83,22 +83,28 @@ function card(project) {
     gallery,
     intro,
     features,
+    prioritizeLive,
+    hideVersion,
   } = project;
   const source = repo && p.github + '/' + repo + (branch ? '/tree/' + branch : '');
   const release = android && android.releases + '/tag/v' + android.version;
   const apk = android && android.releases + '/download/v' + android.version + '/' + (android.apkFile || 'CINEMA.apk');
-  const links = [
-    apk && `<a class="apk" href="${apk}" aria-label="Download APK for ${name} on Android">${icon('download')}Download APK</a>`,
-    source && ext(source, codeLabel || 'Code'),
-    live && ext(live, liveLabel || 'Live demo'),
-  ].filter(Boolean).join('');
+  const apkLink = apk && `<a class="apk" href="${apk}" aria-label="Download APK for ${name} on Android">${icon('download')}Download APK</a>`;
+  const sourceLink = source && ext(source, codeLabel || 'Code');
+  const liveLink = live && ext(live, liveLabel || 'Live demo');
+  const readLink = `<button class="read" aria-haspopup="dialog" data-case="${id}">Case study ${icon('arrow-right')}</button>`;
+  const orderedLinks = prioritizeLive ? [liveLink, apkLink, sourceLink] : [apkLink, sourceLink, liveLink];
+  const links = orderedLinks.filter(Boolean).join('');
+  const cardActions = prioritizeLive
+    ? [liveLink, apkLink, readLink, sourceLink].filter(Boolean).join('')
+    : readLink + links;
   const releaseInfo = android ? `<section class="release" aria-label="Android release">
-    <h3>${name} ${android.version} · Build ${android.build}</h3>
+    <h3>${hideVersion ? 'Android app' : `${name} ${android.version} · Build ${android.build}`}</h3>
     <p>Android ${android.minVersion}+ · ${(android.bytes / 1048576).toFixed(2)} MiB · ${android.packageLabel || 'Universal APK'}</p>
     <p>${android.installNote || 'Open CINEMA.apk to install the app. For updates, open About CINEMA. The updater can resume interrupted downloads.'}</p>
     ${ext(release, 'Release notes and SHA-256')}
   </section>` : '';
-  const update = android
+  const update = hideVersion ? highlight : android
     ? `Android v${android.version} · ${(android.bytes / 1048576).toFixed(2)} MiB`
     : highlight;
   const cover = id === 'money' ? 'money2' : id;
@@ -140,7 +146,7 @@ function card(project) {
   <div class="summary"><h3 id="title-${id}">${name}</h3><span>${id === 'bot' ? 'Simulation' : id === 'money' ? 'Sample data' : status}</span></div>
   <p class="tech">${id === 'home' ? 'Demo · ' : ''}${stack.slice(0, 3).join(' · ')}</p>
   ${update ? `<p class="project-update">${update}</p>` : ''}
-  <div class="actions"><button class="read" aria-haspopup="dialog" data-case="${id}">Case study ${icon('arrow-right')}</button>${links}</div>
+  <div class="actions">${cardActions}</div>
   <dialog id="case-${id}" aria-labelledby="case-title-${id}"><div class="dialog-top"><small>Project case study</small><form method="dialog"><button class="circle" aria-label="Close case study" autofocus>${icon('x')}</button></form></div>
   <div class="story"><h2 id="case-title-${id}">${name}</h2><p>${status}${role ? ' · ' + role : ''}</p>
   ${links ? `<div class="actions">${links}</div>` : ''}
